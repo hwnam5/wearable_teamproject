@@ -1,0 +1,7 @@
+# Python 3.10에서 검증. CPU/CUDA별 PyTorch 설치 명령은 README 참고.
+torch==2.7.1
+numpy==1.25.2
+pandas==1.5.3
+matplotlib==3.7.3
+PyYAML==6.0.3
+tqdm==4.67.1

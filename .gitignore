@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/**/*.csv
+data/**/*.CSV
+data/*.zip
+data/*/processed/
+outputs/
+*.pth
