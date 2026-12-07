@@ -18,7 +18,7 @@ data:
 
 preprocessing:
   sensors: [bno, i1, i2]  # all 또는 순서 있는 센서 목록
-  features: gravity_based  # raw_xyz는 원본 행, xyz/magnitude/gravity_based/combined는 20 Hz 격자
+  features: combined  # raw_xyz는 원본 행, xyz/magnitude/gravity_based/combined는 20 Hz 격자
   channels: all  # 생성된 특징 이름의 부분 목록도 가능
   sampling_rate: 20
   max_gap_ms: 100

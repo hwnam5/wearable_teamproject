@@ -1,0 +1,31 @@
+﻿file,subject,trial,ground_truth,windows,CW turn walk (%),CCW turn walk (%),Stairs up (%),Stairs down (%),Sit-to-stand (%)
+raw/subject000/REC0016.CSV,subject000,REC0016,Sit-to-stand,306,0.0,0.0,0.0,0.0,100.0
+raw/subject000/REC0017.CSV,subject000,REC0017,Sit-to-stand,293,0.0,0.0,0.0,0.0,100.0
+raw/subject000/REC0018.CSV,subject000,REC0018,Sit-to-stand,291,0.0,0.0,0.0,0.0,100.0
+raw/subject000/REC0019.CSV,subject000,REC0019,CW turn walk,66,100.0,0.0,0.0,0.0,0.0
+raw/subject000/REC0020.CSV,subject000,REC0020,CW turn walk,58,100.0,0.0,0.0,0.0,0.0
+raw/subject000/REC0021.CSV,subject000,REC0021,CW turn walk,52,100.0,0.0,0.0,0.0,0.0
+raw/subject000/REC0022.CSV,subject000,REC0022,CCW turn walk,50,0.0,100.0,0.0,0.0,0.0
+raw/subject000/REC0023.CSV,subject000,REC0023,CCW turn walk,45,0.0,100.0,0.0,0.0,0.0
+raw/subject000/REC0024.CSV,subject000,REC0024,CCW turn walk,59,0.0,100.0,0.0,0.0,0.0
+raw/subject000/REC0025.CSV,subject000,REC0025,Stairs down,30,0.0,0.0,0.0,100.0,0.0
+raw/subject000/REC0026.CSV,subject000,REC0026,Stairs up,35,0.0,0.0,100.0,0.0,0.0
+raw/subject000/REC0027.CSV,subject000,REC0027,Stairs down,49,0.0,0.0,0.0,100.0,0.0
+raw/subject000/REC0028.CSV,subject000,REC0028,Stairs up,57,0.0,0.0,100.0,0.0,0.0
+raw/subject000/REC0029.CSV,subject000,REC0029,Stairs down,48,0.0,0.0,0.0,100.0,0.0
+raw/subject000/REC0030.CSV,subject000,REC0030,Stairs up,52,0.0,0.0,100.0,0.0,0.0
+raw/subject001/REC0001.CSV,subject001,REC0001,Sit-to-stand,406,0.0,0.0,0.0,0.0,100.0
+raw/subject001/REC0002.CSV,subject001,REC0002,Sit-to-stand,388,0.0,0.0,0.0,0.0,100.0
+raw/subject001/REC0003.CSV,subject001,REC0003,Sit-to-stand,373,0.0,0.0,0.0,0.0,100.0
+raw/subject001/REC0004.CSV,subject001,REC0004,CW turn walk,78,100.0,0.0,0.0,0.0,0.0
+raw/subject001/REC0005.CSV,subject001,REC0005,CW turn walk,80,100.0,0.0,0.0,0.0,0.0
+raw/subject001/REC0006.CSV,subject001,REC0006,CW turn walk,67,100.0,0.0,0.0,0.0,0.0
+raw/subject001/REC0007.CSV,subject001,REC0007,CCW turn walk,69,0.0,100.0,0.0,0.0,0.0
+raw/subject001/REC0008.CSV,subject001,REC0008,CCW turn walk,68,0.0,100.0,0.0,0.0,0.0
+raw/subject001/REC0009.CSV,subject001,REC0009,CCW turn walk,64,0.0,100.0,0.0,0.0,0.0
+raw/subject001/REC0010.CSV,subject001,REC0010,Stairs down,46,0.0,0.0,0.0,100.0,0.0
+raw/subject001/REC0011.CSV,subject001,REC0011,Stairs up,51,0.0,0.0,100.0,0.0,0.0
+raw/subject001/REC0012.CSV,subject001,REC0012,Stairs down,76,0.0,0.0,0.0,100.0,0.0
+raw/subject001/REC0013.CSV,subject001,REC0013,Stairs up,59,0.0,0.0,100.0,0.0,0.0
+raw/subject001/REC0014.CSV,subject001,REC0014,Stairs down,48,0.0,0.0,0.0,100.0,0.0
+raw/subject001/REC0015.CSV,subject001,REC0015,Stairs up,56,0.0,0.0,100.0,0.0,0.0

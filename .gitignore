@@ -11,8 +11,14 @@ data/*/processed/
 # 학습 결과는 기본으로 제외하고, 공유할 실행만 아래 ! 줄로 포함
 outputs/*/*
 *.pth
+!outputs/*/raw_xyz__zscore__gait_classification__cnn_1d_20261208_080646/
+!outputs/checkpoints/raw_xyz__zscore__gait_classification__cnn_1d_20261208_080646/*.pth
+!outputs/*/xyz__zscore__gait_classification__cnn_1d_20261208_082010/
+!outputs/checkpoints/xyz__zscore__gait_classification__cnn_1d_20261208_082010/*.pth
 !outputs/*/gravity_based__zscore__gait_classification__cnn_1d_20261208_061549/
 !outputs/checkpoints/gravity_based__zscore__gait_classification__cnn_1d_20261208_061549/*.pth
+!outputs/*/combined__zscore__gait_classification__cnn_1d_20261208_075332/
+!outputs/checkpoints/combined__zscore__gait_classification__cnn_1d_20261208_075332/*.pth
 
 # macOS 압축 해제 시 생기는 파일
 .DS_Store

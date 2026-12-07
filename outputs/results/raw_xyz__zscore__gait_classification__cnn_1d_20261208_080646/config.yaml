@@ -1,0 +1,89 @@
+data:
+  dates: {}
+  test_dir: C:\Users\user\Desktop\my_github\wearable_teamproject\data\test
+  test_subjects:
+  - subject000
+  - subject001
+  train_dir: C:\Users\user\Desktop\my_github\wearable_teamproject\data\train
+  train_subjects:
+  - subject000
+  - subject001
+  - subject002
+  - subject003
+  validation:
+    enabled: true
+    manifest: null
+    ratio: 0.2
+    split_by: trial
+evaluation:
+  checkpoint_path: null
+  protocol: independent_files
+experiment:
+  device: auto
+  name: gait_classification
+  seed: 42
+inference:
+  checkpoint_path: null
+label_mapping:
+  1: 0
+  2: 1
+  3: 2
+  4: 3
+  5: 4
+labels:
+  1: CW turn walk
+  2: CCW turn walk
+  3: Stairs up
+  4: Stairs down
+  5: Sit-to-stand
+model:
+  name: cnn_1d
+  params:
+    dropout: 0.2
+    hidden_channels:
+    - 32
+    - 64
+    - 128
+    kernel_size: 5
+output:
+  checkpoint_dir: outputs/checkpoints
+  log_dir: outputs/logs
+  plots: true
+  preview_file: null
+  result_dir: outputs/results
+preprocessing:
+  bias_correction: false
+  calibration_seconds: 3.0
+  channels: all
+  duration: 5.0
+  features: raw_xyz
+  gravity_method: raw_moving_average
+  gravity_seconds: 1.0
+  label_method: last
+  max_gap_ms: 100
+  max_missing_ratio: 0.8
+  normalization: zscore
+  reuse_cache: true
+  sampling_rate: 20
+  segment_gap_ms: 500
+  sensors:
+  - bno
+  - i1
+  - i2
+  stride: 0.1
+  use_mask: false
+training:
+  batch_size: 64
+  class_weight: true
+  early_stopping: true
+  epochs: 100
+  learning_rate: 0.001
+  loss: cross_entropy
+  monitor: val_loss
+  optimizer: AdamW
+  patience: 15
+  resume_path: null
+  scheduler: true
+  scheduler_factor: 0.5
+  scheduler_patience: 5
+  weight_decay: 0.0001

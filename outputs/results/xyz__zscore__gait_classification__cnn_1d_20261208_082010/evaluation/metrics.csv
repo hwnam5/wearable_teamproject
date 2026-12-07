@@ -1,0 +1,2 @@
+accuracy,balanced_accuracy,macro_f1,weighted_f1,errors_1_to_2,errors_2_to_1,errors_3_to_4,errors_4_to_3
+0.9967836257309941,0.9927672401487863,0.9957923212422827,0.996762697663329,0,0,0,0

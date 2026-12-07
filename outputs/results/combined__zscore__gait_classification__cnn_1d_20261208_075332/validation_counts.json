@@ -1,0 +1,114 @@
+[
+  {
+    "file": "raw/subject000/TRN0005_20261207_125117.csv",
+    "subject": "subject000",
+    "accepted": {
+      "1": 63
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject000/TRN0006_20261207_125134.csv",
+    "subject": "subject000",
+    "accepted": {
+      "1": 74
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject000/TRN0012_20261207_125434.csv",
+    "subject": "subject000",
+    "accepted": {
+      "4": 34
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject000/TRN0014_20261207_125515.csv",
+    "subject": "subject000",
+    "accepted": {
+      "4": 46
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0004_20261207_123948.csv",
+    "subject": "subject001",
+    "accepted": {
+      "1": 61
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0012_20261207_124245.csv",
+    "subject": "subject001",
+    "accepted": {
+      "4": 43
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0013_20261207_124302.csv",
+    "subject": "subject001",
+    "accepted": {
+      "3": 52
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0017_20261207_130840.csv",
+    "subject": "subject001",
+    "accepted": {
+      "5": 339
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0020_20261207_131008.csv",
+    "subject": "subject001",
+    "accepted": {
+      "2": 71
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject002/TRN0007.CSV",
+    "subject": "subject002",
+    "accepted": {
+      "1": 71
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject002/TRN0010.CSV",
+    "subject": "subject002",
+    "accepted": {
+      "2": 81
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject003/TRN0020.CSV",
+    "subject": "subject003",
+    "accepted": {
+      "5": 309
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject003/TRN0021.CSV",
+    "subject": "subject003",
+    "accepted": {
+      "5": 283
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject003/TRN0033.CSV",
+    "subject": "subject003",
+    "accepted": {
+      "3": 41
+    },
+    "excluded": {}
+  }
+]
