@@ -2,6 +2,7 @@
 import contextlib
 import copy
 import io
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -262,16 +263,15 @@ class Fixture(unittest.TestCase):
             folder.mkdir(parents=True)
             synthetic(self.settings, i).to_csv(folder / "T.csv", index=False)
         records = discover(cfg, "train")
-        for group in ("subject", "trial", "session"):
+        for group in ("subject", "trial"):
             cfg["data"]["validation"]["split_by"] = group
-            cfg["data"]["sessions"]["train/subject001"] = "different"
             split = split_records(discover(cfg, "train"), cfg)
             self.assertFalse(set(split["train"]) & set(split["validation"]))
         with self.assertRaisesRegex(ValueError, "동일한 원본"):
             check_protocol(records, {"records": records}, "independent_files")
 
         cfg["output"]["preview_file"] = split["train"][0] + ".csv"
-        with patch.dict(MODELS, tiny=Tiny), contextlib.redirect_stdout(io.StringIO()):
+        with patch.dict(MODELS, tiny=Tiny), contextlib.redirect_stdout(io.StringIO()) as output:
             folder = train(cfg)
             state, _ = restore(str(folder / "best.pth"), cfg, torch.device("cpu"))
             self.assertEqual(state["input_channels"], 18)
@@ -285,10 +285,10 @@ class Fixture(unittest.TestCase):
             cfg["training"].update(epochs=2, resume_path=str(folder / "last.pth"))
             resumed = train(cfg)
             new_result = first_result.parent / resumed.name
-            before = pd.read_csv(first_result / "train_windows.csv")
-            after = pd.read_csv(new_result / "train_windows.csv")
-            self.assertTrue(before.window_id.equals(after.window_id))
-            self.assertTrue(after.file.str.startswith("raw/").all())
+            before = json.loads((first_result / "train_counts.json").read_text(encoding="utf-8"))
+            after = json.loads((new_result / "train_counts.json").read_text(encoding="utf-8"))
+            self.assertEqual([r["accepted"] for r in before], [r["accepted"] for r in after])
+            self.assertTrue(all(r["file"].startswith("raw/") for r in after))
             altered = copy.deepcopy(discover(cfg, "train"))
             altered[split["train"][0]]["sha256"] = "changed"
             with self.assertRaisesRegex(ValueError, "불일치"):
@@ -306,8 +306,8 @@ class Fixture(unittest.TestCase):
             with patch("sys.argv", ["inference.py", "--config", str(config_path), "--csv",
                                     str(self.path), "--checkpoint", checkpoint]):
                 infer()
-            predictions = next(self.root.glob("result_dir/*/inference*/predictions.csv"))
-            self.assertTrue(pd.read_csv(predictions).correct.isna().all())
+            self.assertIn("[최종 분류]", output.getvalue())
+            self.assertFalse(list(self.root.glob("result_dir/*/inference*")))
 
 
 if __name__ == "__main__":

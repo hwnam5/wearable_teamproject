@@ -8,8 +8,8 @@ import torch
 
 from dataset import RawWindowClock, WindowDataset, make_loader, normalize
 from experiment import (
-    apply_input_options, arguments, checkpoint_for, device_for, load_config, restore,
-    rooted, run_id,
+    apply_input_options, arguments, checkpoint_for, device_for, input_name, load_config,
+    restore, rooted,
 )
 from preprocessing import SignalStream, process, raw_columns
 
@@ -101,6 +101,20 @@ class WindowBuffer:
         return windows
 
 
+def print_prediction_shares(rows: pd.DataFrame, labels: dict, name: str) -> None:
+    """파일 전체 윈도우의 동작별 예측 비율과 가장 많이 분류된 최종 동작을 출력한다."""
+    counts = rows["prediction"].value_counts().reindex(sorted(labels), fill_value=0)
+    total = int(counts.sum())
+    print(f"\n[예측 비율] {name} · 윈도우 {total}개 (해당 동작으로 분류한 윈도우 수 / 전체 윈도우 수)")
+    width = max(len(f"{k} {v}") for k, v in labels.items())
+    for label, count in counts.items():
+        print(f"  {f'{label} {labels[label]}':<{width}}  {count:>5}개  {count / total:>6.1%}")
+    # 가장 많이 분류된 동작이 최종 결과. 개수가 같으면 확률 합이 큰 동작을 고른다.
+    tied = counts[counts == counts.max()].index
+    final = max(tied, key=lambda k: rows[f"prob_{k}"].sum())
+    print(f"\n[최종 분류] {final} {labels[final]} ({counts[final] / total:.1%})")
+
+
 def main() -> None:
     args = arguments("inference")
     config = load_config(args.config)
@@ -108,21 +122,17 @@ def main() -> None:
     device = device_for(config["experiment"]["device"])
     checkpoint = checkpoint_for(config, "inference", args.checkpoint)
     state, model = restore(checkpoint, config, device)
+    print(f"입력 {input_name(config['preprocessing'])} · 추론 모델 {checkpoint}", flush=True)
     path = rooted(args.csv)
     settings = state["config"]["preprocessing"]
     meta = {"file": path.name, "subject": path.parent.name, "trial": path.stem}
-    tick = time.perf_counter()
     trial = process(path, settings, config["label_mapping"], meta, require_labels=False)
     dataset = WindowDataset([trial], settings, config["label_mapping"], state["stats"])
-    processing_ms = 1000 * (time.perf_counter() - tick)
+    if len(dataset) == 0:
+        print(f"{path.name}: 분류할 윈도우가 없습니다. 녹화 길이와 결측 구간을 확인하세요.")
+        return
     rows = predict_windows(model, dataset, state, device, 1)
-    rows["file_preprocessing_ms"] = processing_ms
-    folder = rooted(config["output"]["result_dir"]) / state["run_id"] / run_id("inference")
-    folder.mkdir(parents=True, exist_ok=False)
-    rows.to_csv(folder / "predictions.csv", index=False)
-    columns = ["end_ms", "prediction", "class_name", *rows.filter(regex="^prob_")]
-    print(rows[columns].to_string(index=False))
-    print(folder)
+    print_prediction_shares(rows, state["config"]["labels"], path.name)
 
 
 if __name__ == "__main__":

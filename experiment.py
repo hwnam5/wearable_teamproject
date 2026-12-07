@@ -4,7 +4,6 @@ import json
 import math
 from datetime import datetime
 from pathlib import Path
-from uuid import uuid4
 
 import torch
 import yaml
@@ -23,7 +22,7 @@ SCHEMA = {
     "experiment": {"name": str, "device": str, "seed": int},
     "data": {
         "train_dir": str, "test_dir": str, "train_subjects": SELECTION,
-        "test_subjects": SELECTION, "sessions": dict, "dates": dict,
+        "test_subjects": SELECTION, "dates": dict,
         "validation": {"enabled": bool, "ratio": NUMBER, "split_by": str, "manifest": PATH},
     },
     "preprocessing": {
@@ -90,18 +89,31 @@ def rooted(path: str) -> Path:
 
 
 def run_id(name: str) -> str:
-    return f"{name}_{datetime.now():%Y%m%d_%H%M%S}_{uuid4().hex[:8]}"
+    return f"{name}_{datetime.now():%Y%m%d_%H%M%S}"
 
 
 def apply_input_options(config: dict, input_mode: str | None, normalization: str | None) -> None:
-    """명시한 입력 옵션만 적용하고, 원본 모드의 기본값은 무정규화로 둔다."""
+    """
+    명시한 입력 옵션만 적용하고,
+    원본 모드의 기본값은 무정규화로 둔다
+    """
     settings = config["preprocessing"]
+    # settings : config.yaml에서 preprocessing 설정 부분
+
+    # --input : raw인 경우
+    # 정규화 처리 없이 원본 센서데이터 사용
     if input_mode == "raw":
         settings.update(features="raw_xyz", normalization="none", bias_correction=False)
+
+    # --input : processed인 경우
+    # 정규화 처리 후 20 Hz 격자 특징 사용
     elif input_mode == "processed" and settings["features"] == "raw_xyz":
         settings.update(features="gravity_based", normalization="zscore")
+
+    # --normalization : none 또는 zscore (입력 데이터 정규화 여부)
     if normalization is not None:
         settings["normalization"] = normalization
+
     validate(config)
 
 
@@ -151,67 +163,177 @@ def load_config(path: str) -> dict:
     config = yaml.safe_load(rooted(path).read_text(encoding="utf-8"))
     check_settings(config, SCHEMA, "config")
     validate(config)
+
     data = config["data"]
     for key in ("train_dir", "test_dir"):
         data[key] = str(rooted(data[key]))
+
     a, b = map(Path, (data["train_dir"], data["test_dir"]))
+    # a : data/train
+    # b : data/test
+    # 두 폴더가 동일하거나 서로의 부모 폴더에 있으면 오류
     if a == b or a in b.parents or b in a.parents:
-        raise ValueError("train_dir와 test_dir는 독립 폴더여야 합니다.")
+        raise ValueError("train_dir와 test_dir는 독립 폴더여야 합니다.") 
+
     if data["validation"]["manifest"]:
         data["validation"]["manifest"] = str(rooted(data["validation"]["manifest"]))
+    # manifest : 학습 후 저장된 dataset_split.json 파일 경로 넣어주면
+    # 똑같은 datasplit으로 데이터셋 나누어 학습 가능
+
     return config
 
 
 def validate(config: dict) -> None:
-    """설정값 조합으로 인한 빈 Window와 검증 지표 오용을 방지한다."""
-    p = config["preprocessing"]
-    t = config["training"]
-    v = config["data"]["validation"]
-    exp = config["experiment"]
+    """
+    
+    """
+    p = config["preprocessing"]      # preprocessing 설정 부분
+    t = config["training"]           # training 설정 부분
+    v = config["data"]["validation"] # validation 설정 부분
+    exp = config["experiment"]       # experiment 설정 부분
+    
+    # label mapping 부분에서 오류 확인
     if (set(config["labels"]) != set(range(1, 6))
             or set(config["label_mapping"]) != set(range(1, 6))
             or not all(isinstance(v, str) and v for v in config["labels"].values())):
         raise ValueError("원본 라벨 1~5와 클래스 이름을 확인하세요.")
+
+    # feature_names(p) : preprocessing 설정 부분(features)에 따라 채널 이름과 열 번호를 결정
     feature_names(p)
+
     choices = [
+        # features : 'raw_xyz' or 'xyz' or 'magnitude' or 'gravity_based' or 'combined' 인 경우
+        # 'raw_xyz' : 원본 센서데이터 그대로
+        # 'xyz' : 센서가 측정한 x, y, z 축 값 그대로
+        # 'magnitude' : 벡터 크기 sqrt(x^2 + y^2 + z^2)만 사용
+        # 'gravity_based' : 최근 가속도 평균으로 추정한 중력(수직) 방향 기준으로 크기, 수직 성분, 수평 성분으로 나눈 값
+        # 'combined' : xyz와 gravity_based를 함께 사용
         (p["features"], ("raw_xyz", "xyz", "magnitude", "gravity_based", "combined")),
+
+        # label_method : 'pure' or 'majority' or 'last' 인 경우
+        # last : 마지막 구간 라벨만 사용
+        # majority : 가장 많은 구간 라벨 사용
+        # pure : 라벨 하나뿐인 윈도우만 사용
         (p["label_method"], ("pure", "majority", "last")),
-        (p["gravity_method"], ("raw_moving_average", "raw_exponential",
-                               "moving_average", "exponential")),
+
+        # gravity_method : 'raw_moving_average' or 'raw_exponential' or 'moving_average' or 'exponential' 인 경우
+        # 연속적인 중력 방향을 추정할 때 사용할 방법 선택
+        # 'raw_moving_average' : 원본 시각 기준. 기존 모델은 moving_average 사용
+        # 'raw_exponential' : 원본 시각 기준. 기존 모델은 exponential 사용 (최근 값일수록 비중이 큼)
+        # 'moving_average' : 20 Hz 격자 기준. 기존 모델은 moving_average 사용
+        # 'exponential' : 20 Hz 격자 기준. 기존 모델은 exponential 사용 (최근 값일수록 비중이 큼)
+        (p["gravity_method"], ("raw_moving_average", "raw_exponential", "moving_average", "exponential")),
+
+        # normalization : 'none' or 'zscore' 인 경우
+        # 'none' : 정규화 처리 없이 원본 센서데이터 사용
+        # 'zscore' : 학습 데이터의 평균과 표준편차 사용
         (p["normalization"], ("none", "zscore")),
+
+        # device : 'auto' or 'cpu' or 'cuda' 인 경우
+        # 'auto' : 자동 선택 (CUDA 사용 가능하면 CUDA, 아니면 CPU)
+        # 'cpu' : CPU 사용
+        # 'cuda' : CUDA 사용
         (exp["device"], ("auto", "cpu", "cuda")),
-        (v["split_by"], ("subject", "trial", "session")),
+
+        # split_by : 'subject' or 'trial' 인 경우
+        # 'subject' : 피험자 별 분리
+        # 'trial' : 시도 별 분리
+        (v["split_by"], ("subject", "trial")),
+
+        # optimizer : 'Adam' or 'AdamW' 인 경우
+        # 'Adam' : Adam 옵티마이저
+        # 'AdamW' : AdamW 옵티마이저
         (t["optimizer"], ("Adam", "AdamW")),
+
+        # loss : 'cross_entropy' or 'label_smoothing' 인 경우
+        # 'cross_entropy' : 교차 엔트로피 손실
+        # 'label_smoothing' : 라벨 스무딩 손실 (Ground Truth 라벨에 확률 분포를 부여하여 손실 계산)
         (t["loss"], ("cross_entropy", "label_smoothing")),
+        
+        # monitor : 'val_loss' or 'val_accuracy' or 'val_macro_f1' or 'last' 인 경우
+        # best model 선택 기준 선택
+        # 'val_loss' : 검증 데이터 손실
+        # 'val_accuracy' : 검증 데이터 정확도
+        # 'val_macro_f1' : 검증 데이터 F1 점수
+        # 'last' : 마지막 체크포인트 사용
         (t["monitor"], ("val_loss", "val_accuracy", "val_macro_f1", "last")),
-        (config["evaluation"]["protocol"], ("cross_subject", "rewear", "independent_files")),
+
+        # evaluation : 'cross_subject' or 'independent_files' 인 경우 (test 데이터 선택 방법)
+        # 'independent_files' : train에 사용 안된 파일로 검증 데이터 사용
+        # 'cross_subject' : 피험자 간 검증 데이터 사용 (train 데이터와 동일한 피험자 제외)
+        (config["evaluation"]["protocol"], ("cross_subject", "independent_files")),
     ]
+
+    # choices(선택 가능한 리스트) 안에 있는 값이 아닌 경우 오류 발생
     for value, allowed in choices:
         if value not in allowed:
             raise ValueError(f"{value}: 선택 가능 값 {allowed}")
+    
+    # features : 'raw_xyz' 인 경우 bias_correction을 false로 설정해야 함
+    # raw 데이터를 사용할 경우, 데이터 전처리 과정이 없어야 하기 때문
     if p["features"] == "raw_xyz" and p["bias_correction"]:
         raise ValueError("원본 XYZ에서는 bias_correction을 false로 설정하세요")
+
+    # label_mapping에는 중복 없는 0~4가 필요함
     if (set(config["label_mapping"].values()) != set(range(5))
             or not all(type(v) is int for v in config["label_mapping"].values())):
         raise ValueError("label_mapping에는 중복 없는 0~4가 필요합니다.")
+
+    # v["ratio"] : 검증 데이터 비율 (0 < ratio < 1)
+    # p["max_missing_ratio"] : 한 윈도우 안에서 결측 값이 차지할 수 있는 최대 비율 (0 <= max_missing_ratio <= 1)
     if not 0 < v["ratio"] < 1 or not 0 <= p["max_missing_ratio"] <= 1:
         raise ValueError("검증/결측 비율 범위 오류")
+    
+    # max_gap_ms : 두 값의 간격이 max_gap_ms 이상이면 그 사이를 격자점을 결측으로 처리
+    # segment_gap_ms : 두 구간의 간격이 segment_gap_ms 이상이면 데이터를 끊고 새 구간으로 시작
+    # ex) 간격  40 ms  → 보간, 간격 150 ms  → 결측 표시, 간격 700 ms  → 새 구간
+    # 따라서, max_gap_ms < segment_gap_ms 이어야 함
     if not 0 < p["max_gap_ms"] <= p["segment_gap_ms"]:
         raise ValueError("결측/구간 분리 시간 범위 오류")
+
+    # sampling_rate : 샘플링 주파수 (Hz) > 0
+    # duration : 윈도우 길이 (초) > 0
+    # stride : 윈도우 이동 간격 (초) > 0
+    # gravity_seconds : 중력 방향 추정 기간 (초) > 0
+    # calibration_seconds : 데이터 수집 시 초반 정지 자세 확보 기간 (초) -> 캘리브레이션 기간 > 0
     for key in ("sampling_rate", "duration", "stride", "gravity_seconds", "calibration_seconds"):
         if p[key] <= 0:
             raise ValueError(f"{key}는 양수여야 합니다.")
+    
+    # duration : 윈도우 길이 (초)
+    # stride : 윈도우 이동 간격 (초)
+    # sampling_rate : 샘플링 주파수 (Hz)
+    # 따라서, duration * sampling_rate 또는 stride * sampling_rate 가 1 이상이어야 함
     if min(round(p[k] * p["sampling_rate"]) for k in ("duration", "stride")) < 1:
         raise ValueError("Window 또는 stride가 1샘플 미만입니다.")
+
+    # scheduler_factor : 학습률 감소 인자 (0 < scheduler_factor < 1)
+    # weight_decay : 가중치 감소 인자 (weight_decay >= 0)
     if not 0 < t["scheduler_factor"] < 1 or t["weight_decay"] < 0:
         raise ValueError("scheduler_factor 또는 weight_decay 범위 오류")
+
+    # epochs : 학습 에폭 수 (epochs > 0)
+    # batch_size : 배치 크기 (batch_size > 0)
+    # learning_rate : 학습률 (learning_rate > 0)
+    # patience : 조기 종료 기준 에폭 수 (patience > 0)
+    # scheduler_patience : 학습률 감소 기준 에폭 수 (scheduler_patience > 0)
     for key in ("epochs", "batch_size", "learning_rate", "patience", "scheduler_patience"):
         if t[key] <= 0:
             raise ValueError(f"training.{key}는 양수여야 합니다.")
+    
+    # validation을 사용하지 않으면, (enabled : False)
+    # monitor를 last로 설정해야 함
     if not v["enabled"] and t["monitor"] != "last":
         raise ValueError("Validation 비활성화 시 monitor를 last로 설정하세요.")
+    
+    # monitor를 last로 설정하면, (monitor : "last")
+    # scheduler와 early_stopping을 꺼야 함
     if t["monitor"] == "last" and (t["scheduler"] or t["early_stopping"]):
         raise ValueError("last 기준에서는 scheduler와 early_stopping을 꺼야 합니다.")
+    
+    # seed : 실험 seed (0 <= seed < 2 ** 32)
+    # name : 실험 이름 (name : str)
+    # 둘 다 올바른 값이어야 함
     if not 0 <= exp["seed"] < 2 ** 32 or Path(exp["name"]).name != exp["name"]:
         raise ValueError("실험 seed 또는 이름 오류")
 

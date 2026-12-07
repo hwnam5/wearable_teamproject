@@ -24,8 +24,8 @@ def training_curves(log: pd.DataFrame, folder: Path) -> None:
 
 
 def evaluation_charts(folder: Path, classes: pd.DataFrame, matrix: np.ndarray,
-                      subjects: pd.DataFrame, predictions: pd.DataFrame) -> None:
-    """혼동, 클래스/피험자별 지표 및 동일 시각의 정답과 확률을 표시한다."""
+                      predictions: pd.DataFrame) -> None:
+    """혼동 행렬과 파일별 시간에 따른 정답·예측·확률을 그린다."""
     names = [f"{r.label}. {r.class_name}" for r in classes.itertuples()]
     for normalized in (False, True):
         values = matrix
@@ -42,10 +42,6 @@ def evaluation_charts(folder: Path, classes: pd.DataFrame, matrix: np.ndarray,
         for (row, col), value in np.ndenumerate(values):
             ax.text(col, row, f"{value:.2f}" if normalized else str(value), ha="center")
         save(fig, folder / filename)
-    ax = classes.plot.bar(x="class_name", y=["precision", "recall", "f1"])
-    save(ax.figure, folder / "class_metrics.png")
-    ax = subjects.plot.bar(x="subject", y=["accuracy", "macro_f1"])
-    save(ax.figure, folder / "subject_metrics.png")
     for (subject, trial), part in predictions.groupby(["subject", "trial"]):
         fig, axes = plt.subplots(2, 1, sharex=True)
         part.plot(x="end_ms", y=["ground_truth", "prediction"], drawstyle="steps-post", ax=axes[0])

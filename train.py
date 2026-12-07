@@ -1,13 +1,11 @@
 """학습용 CSV에서 그룹을 분리하고 에폭별 모델과 검증 결과를 저장한다."""
 import copy
-import platform
 import random
 import sys
 import time
 from collections import Counter
 from pathlib import Path
 
-import matplotlib
 import numpy as np
 import pandas as pd
 import torch
@@ -35,6 +33,11 @@ MONITOR_NAMES = {
     "val_accuracy": "검증 정확도",
     "val_loss": "검증 손실",
 }
+
+
+def loss_text(value: float) -> str:
+    """손실이 0.001보다 작으면 0.0000 대신 지수 형식(예: 3.21e-05)으로 표시한다."""
+    return f"{value:.4f}" if value >= 1e-3 else f"{value:.2e}"
 
 
 def progress(items, description: str, unit: str) -> tqdm:
@@ -82,11 +85,13 @@ def epoch_pass(model: nn.Module, loader, criterion, device, config: dict,
 def setup_data(config: dict, result: Path) -> tuple:
     """파일을 분리한 뒤 학습 시점으로만 정규화하고 양쪽 Window를 생성한다."""
     settings = config["preprocessing"]
+
+    # 데이터 
     print("[1/3] 학습용 CSV를 읽고 학습·검증 데이터를 나눕니다.", flush=True)
     records = discover(config, "train")
     split = split_records(records, config)
     write_json(result / "dataset_split.json", split)
-    unit = {"trial": "녹화 파일", "subject": "피험자", "session": "수집 세션"}
+    unit = {"trial": "녹화 파일", "subject": "피험자"}
     print(f"  총 {len(records)}개 파일 · 분리 단위: {unit[split['split_by']]}")
     roles = {"train": "학습", "validation": "검증"}
     for role, name in roles.items():
@@ -121,7 +126,6 @@ def setup_data(config: dict, result: Path) -> tuple:
             raise ValueError(f"{role}: Window 생성 후 누락 클래스. 분포 {dataset.counts}")
         datasets[role] = dataset
         write_json(result / f"{role}_counts.json", dataset.reports)
-        pd.DataFrame(dataset.metadata).to_csv(result / f"{role}_windows.csv", index=False)
 
     print("  동작별 윈도우 수 (학습 / 검증)")
     validation = datasets.get("validation")
@@ -215,30 +219,34 @@ def resume_state(config: dict, model: nn.Module, optimizer, scheduler, device,
 
 
 def train(config: dict) -> Path:
-    """새 실행 폴더에서 학습하거나 이전 실행의 난수/최적화 상태를 복원한다."""
+    """
+    train() : 학습 시작
+    """
     options = config["training"]
     exp = config["experiment"]
     seed = exp["seed"]
     set_seed(seed)
     device = device_for(exp["device"])
+
+    # 학습 실행의 고유 이름 생성 (feature 구성 및 전처리 설정 기준, 실험 이름, 모델 이름 기준)
     profile = input_name(config["preprocessing"])
     identifier = run_id(f"{profile}__{exp['name']}__{config['model']['name']}")
+
+    # 학습 실행 결과 저장 경로 생성
     checkpoint, logs, result = [
         rooted(config["output"][key]) / identifier
         for key in ("checkpoint_dir", "log_dir", "result_dir")
     ]
     for folder in (checkpoint, logs, result):
         folder.mkdir(parents=True, exist_ok=False)
+    
+    # 현재 실행되는 config 파일 내용을 result 폴더에 config.yaml 파일로 저장
     resolved = yaml.safe_dump(config, allow_unicode=True)
     (result / "config.yaml").write_text(resolved, encoding="utf-8")
-    write_json(result / "versions.json", {
-        "python": platform.python_version(), "torch": str(torch.__version__),
-        "numpy": np.__version__, "pandas": pd.__version__, "yaml": yaml.__version__,
-        "matplotlib": matplotlib.__version__, "device": str(device),
-    })
 
-    start_time = time.perf_counter()
+    # setup_data() : 학습 데이터 분리 및 전처리
     split, stats, datasets = setup_data(config, result)
+
     names, _ = feature_names(config["preprocessing"])
     if config["preprocessing"]["use_mask"]:
         names.append("missing")
@@ -250,8 +258,6 @@ def train(config: dict) -> Path:
     print(f"\n[3/3] {config['model']['name']} 학습 · 장치 {device} · 최대 {options['epochs']}에폭")
     print(f"  입력: 윈도우당 {window}시점 × {len(names)}채널 → 출력: 동작 5종")
     print(f"  파라미터: 전체 {total:,}개, 학습 대상 {trainable:,}개")
-    write_json(result / "model.json", {"parameters": total, "trainable": trainable,
-                                       "input_channels": len(names), "window_size": window})
 
     optimizer, scheduler, criterion, monitor, direction = training_components(
         model, options, datasets["train"], config, device,
@@ -268,20 +274,17 @@ def train(config: dict) -> Path:
     for epoch in range(start_epoch, options["epochs"] + 1):
         tick = time.perf_counter()
         row = {"epoch": epoch, "learning_rate": optimizer.param_groups[0]["lr"]}
-        details = None
         for role, dataset in datasets.items():
             training = role == "train"
             loader = make_loader(dataset, options["batch_size"], training, seed + epoch)
             phase = "학습" if training else "검증"
             description = f"에폭 {epoch}/{options['epochs']} · {phase}"
             with progress(loader, description, "배치") as batches:
-                metrics, classes, matrix = epoch_pass(
+                metrics, _, _ = epoch_pass(
                     model, batches, criterion, device, config, optimizer if training else None,
                 )
             prefix = "train" if training else "val"
             row.update({f"{prefix}_{key}": value for key, value in metrics.items()})
-            if not training:
-                details = (classes, matrix)
         row["seconds"] = time.perf_counter() - tick
         history.append(row)
         score = row.get(monitor, epoch)
@@ -290,12 +293,6 @@ def train(config: dict) -> Path:
             scheduler.step(score)
         if improved:
             best, stale = score, 0
-            if details:
-                details[0].to_csv(result / "best_validation_classes.csv", index=False)
-                np.savetxt(
-                    result / "best_validation_confusion.csv", details[1],
-                    fmt="%d", delimiter=",",
-                )
         else:
             stale += 1
         state = {
@@ -314,9 +311,9 @@ def train(config: dict) -> Path:
             save_checkpoint(state, checkpoint / "best.pth")
         save_checkpoint(dict(state, best_state=best_state), checkpoint / "last.pth")
         pd.DataFrame(history).to_csv(logs / "training_log.csv", index=False)
-        line = f"에폭 {epoch:>2}/{options['epochs']} | 학습 손실 {row['train_loss']:.4f}"
+        line = f"에폭 {epoch:>2}/{options['epochs']} | 학습 손실 {loss_text(row['train_loss'])}"
         if "val_loss" in row:
-            line += (f" | 검증 손실 {row['val_loss']:.4f} | 검증 정확도 {row['val_accuracy']:.1%}"
+            line += (f" | 검증 손실 {loss_text(row['val_loss'])} | 검증 정확도 {row['val_accuracy']:.1%}"
                      f" | 검증 Macro F1 {row['val_macro_f1']:.4f}")
         if improved and monitor != "last":
             line += " | ★ 최적 모델 저장"
@@ -326,13 +323,13 @@ def train(config: dict) -> Path:
         if options["early_stopping"] and stale >= options["patience"]:
             print(f"조기 종료: {stale}에폭 연속 {MONITOR_NAMES[monitor]} 개선이 없었습니다.")
             break
-    write_json(result / "timing.json", {"elapsed_seconds": time.perf_counter() - start_time})
     if config["output"]["plots"]:
         training_curves(pd.DataFrame(history), result / "training")
     if monitor != "last":
         select = min if direction == "min" else max
         best_row = select(history, key=lambda row: row[monitor])
-        print(f"최적 모델: {best_row['epoch']}에폭 · {MONITOR_NAMES[monitor]} {best:.4f}")
+        best_text = loss_text(best) if monitor == "val_loss" else f"{best:.4f}"
+        print(f"최적 모델: {best_row['epoch']}에폭 · {MONITOR_NAMES[monitor]} {best_text}")
     print("모델 저장 폴더:", checkpoint)
     print("에폭별 점수:", logs / "training_log.csv")
     if config["output"]["plots"]:
@@ -343,13 +340,31 @@ def train(config: dict) -> Path:
 
 def main() -> None:
     args = arguments("train")
+    """
+    argparse에서 train 모드 시 인자
+    --config : 사용할 config파일 경로
+    --input : raw 또는 processed                (모델에 넣을 데이터 입력 형태)
+    --normalization : none 또는 zscore          (입력 데이터 정규화 여부)
+    --epochs : 학습 에폭 수
+    --resume : 이전 학습 체크포인트 경로           (저장된 체크포인트에서 학습을 이어감)
+    """
+
+    # config 파일 로드
     config = load_config(args.config)
+    
+    # apply_input_options : 명령줄 옵션(--input, --normalization)으로 config의 전처리 설정을 덮어쓰고 다시 검사
     apply_input_options(config, args.input, args.normalization)
+
+
     if args.epochs is not None:
         config["training"]["epochs"] = args.epochs
     if args.resume:
         config["training"]["resume_path"] = args.resume
+
+    # validete() : 학습 시작 전, config 파일이 올바른지 확인
     validate(config)
+
+    # 학습 시작
     train(config)
 
 

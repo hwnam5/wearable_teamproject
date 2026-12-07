@@ -35,26 +35,78 @@ def raw_columns(settings: dict) -> list[str]:
 
 
 def feature_names(settings: dict) -> tuple[list[str], list[int]]:
-    """전체 변환 결과에서 사용할 채널 이름과 열 번호를 결정한다."""
+    """
+    전체 변환 결과에서 사용할 채널 이름과 열 번호를 결정한다
+    config.yaml의 sensors, features, channels 설정에 따라 결정
+    아래 예시는 sensors: [bno, i1, i2], channels: all 기준
+    이름 순서: 센서(bno -> i1 -> i2) -> 가속도 -> 자이로
+
+    features : xyz 인 경우 (raw_xyz도 같음) -> 18개
+    - 의미 : 센서가 측정한 x, y, z 축 값 그대로 (raw_xyz는 원본 행, xyz는 20 Hz 격자에 맞춘 값)
+    - names : bno_ax, bno_ay, bno_az, bno_gx, bno_gy, bno_gz,
+              i1_ax ... i1_gz, i2_ax ... i2_gz
+    - indices : 0 ~ 17
+
+    features : magnitude 인 경우 -> 6개
+    - 의미 : 벡터 크기 sqrt(x^2 + y^2 + z^2)만 사용, 착용 방향이 달라져도 값이 같음
+    - names :bno_acc_magnitude, bno_gyro_magnitude,
+              i1_acc_magnitude, i1_gyro_magnitude,
+              i2_acc_magnitude, i2_gyro_magnitude
+    - indices : 0 ~ 5
+
+    features : gravity_based 인 경우 -> 18개
+    - 의미 : 최근 가속도 평균으로 추정한 중력(수직) 방향 기준으로 크기, 수직 성분, 수평 성분으로 나눈 값
+    - names :bno_acc_magnitude, bno_acc_vertical, bno_acc_horizontal,
+              bno_gyro_magnitude, bno_gyro_vertical, bno_gyro_horizontal,
+              i1_... , i2_... (같은 패턴)
+    - indices : 0 ~ 17
+
+    features : combined 인 경우 -> 36개
+    - 의미 : xyz와 gravity_based를 함께 사용
+    - names :bno_ax, bno_ay, bno_az, bno_acc_magnitude, bno_acc_vertical, bno_acc_horizontal,
+              bno_gx, bno_gy, bno_gz, bno_gyro_magnitude, bno_gyro_vertical, bno_gyro_horizontal,
+              i1_... , i2_... (같은 패턴)
+    - indices : 0 ~ 35
+
+    channels에 일부만 적으면 names는 적은 순서대로 반환되고,
+    indices는 전체 이름 목록에서 각 이름의 위치가 된다
+    예) gravity_based + channels: [i1_acc_vertical, bno_gyro_magnitude]
+        -> names: [i1_acc_vertical, bno_gyro_magnitude], indices: [7, 3]
+    """
+
     kind = settings["features"]
     if kind == "raw_xyz":
         kind = "xyz"
+    
     names = []
     for sensor in sensors(settings):
         for short, quantity in (("a", "acc"), ("g", "gyro")):
+            # kind : xyz or combined 인 경우
+            # 축 이름 3개 추가 (예: bno_ax, bno_ay, bno_az / bno_gx, bno_gy, bno_gz)
             if kind in ("xyz", "combined"):
                 names.extend(f"{sensor}_{short}{axis}" for axis in "xyz")
+            # kind != "xyz" 인 경우
+            # suffixes : magnitude
             if kind != "xyz":
                 suffixes = ["magnitude"]
+                # kind != "xyz" and kind != "magnitude" 인 경우
+                # suffixes : vertical, horizontal
                 if kind != "magnitude":
                     suffixes += ["vertical", "horizontal"]
                 names.extend(f"{sensor}_{quantity}_{suffix}" for suffix in suffixes)
+
+    # channels : all 또는 선택된 채널 이름 리스트
+    # all 이면 names 리스트 그대로 사용
     selected = settings["channels"]
     if selected == "all":
         selected = names
-    if (not isinstance(selected, list) or not selected or len(set(selected)) != len(selected)
-            or not set(selected).issubset(names)):
+
+    if (not isinstance(selected, list)
+        or not selected
+        or len(set(selected)) != len(selected)
+        or not set(selected).issubset(names)):
         raise ValueError(f"채널 설정 오류. 선택 가능: {names}")
+
     return list(selected), [names.index(name) for name in selected]
 
 

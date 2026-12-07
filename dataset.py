@@ -41,12 +41,11 @@ def discover(config: dict, mode: str) -> dict:
                 raise ValueError(f"중복 파일 또는 Trial: {path}")
             fingerprints.add(fingerprint)
             relative = path.relative_to(root).as_posix()
-            session_key = f"{mode}/{subject}"
+            folder_key = f"{mode}/{subject}"
             file_key = f"{mode}/{key}"
             records[key] = {
                 "file": relative, "subject": subject, "trial": trial,
-                "session": data["sessions"].get(file_key, data["sessions"].get(session_key)),
-                "date": data["dates"].get(file_key, data["dates"].get(session_key)),
+                "date": data["dates"].get(file_key, data["dates"].get(folder_key)),
                 "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                 "signal_hash": fingerprint, "labels": sorted(map(int, frame.label.unique())),
                 "raw_counts": {str(k): int(v) for k, v in frame.label.value_counts().items()},
@@ -68,7 +67,7 @@ def file_id(relative_path: str) -> str:
 
 
 def record_identity(records: dict) -> dict:
-    """배치 폴더만 정규화하고 내용 해시, 라벨, 세션 등은 그대로 비교한다."""
+    """배치 폴더만 정규화하고 내용 해시, 라벨, 날짜 등은 그대로 비교한다."""
     return {
         key: dict(record, file=file_id(record["file"]))
         for key, record in records.items()
@@ -79,12 +78,10 @@ def split_records(records: dict, config: dict) -> dict:
     """Window를 생성하기 전에 완전한 그룹을 하나의 분할에만 배정한다."""
     options = config["data"]["validation"]
     group_type = options["split_by"]
-    groups = {}
-    for key, record in records.items():
-        group = key if group_type == "trial" else record[group_type]
-        if group is None and options["enabled"]:
-            raise ValueError(f"{key}: {group_type} 메타데이터 필요")
-        groups[key] = group
+    groups = {
+        key: key if group_type == "trial" else record["subject"]
+        for key, record in records.items()
+    }
     keys = sorted(records)
     mapping = set(config["labels"])
 
@@ -231,7 +228,7 @@ class WindowDataset(Dataset):
                         original = next(int(v) for v in reversed(labels) if votes[v] == maximum)
                     target = mapping[original] if original != -1 else -1
                     self.windows.append((index, start, target))
-                    metadata_keys = ("subject", "trial", "file", "session", "date")
+                    metadata_keys = ("subject", "trial", "file", "date")
                     # 같은 판정 시각의 원본/전처리 윈도우를 같은 ID로 대조한다.
                     nominal_start = trial.time[start]
                     if settings["features"] == "raw_xyz":

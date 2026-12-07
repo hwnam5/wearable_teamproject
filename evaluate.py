@@ -1,4 +1,5 @@
 """학습 시 저장한 설정과 모델로 독립된 라벨 CSV를 평가한다."""
+import shutil
 from pathlib import Path
 from unicodedata import combining, east_asian_width
 
@@ -8,7 +9,7 @@ import yaml
 from dataset import WindowDataset, discover, trials_for
 from experiment import (
     apply_input_options, arguments, checkpoint_for, device_for, input_name,
-    load_config, restore, rooted, run_id, write_json,
+    load_config, restore, rooted,
 )
 from inference import predict_windows
 from utils.metrics import scores
@@ -16,20 +17,15 @@ from utils.visualization import evaluation_charts
 
 
 def check_protocol(records: dict, split: dict, protocol: str) -> None:
-    """원시 신호 중복, 교차 피험자 및 동일인 재착용 실험 조건을 검사한다."""
+    """원시 신호 중복과 교차 피험자 실험 조건을 검사한다."""
     previous = split["records"]
     used = {r["signal_hash"] for r in previous.values()}
     for key, info in records.items():
         if info["signal_hash"] in used:
             raise ValueError(f"{key}: Train/Validation과 동일한 원본 측정")
-        same = [r for r in previous.values() if r["subject"] == info["subject"]]
+        same = any(r["subject"] == info["subject"] for r in previous.values())
         if protocol == "cross_subject" and same:
             raise ValueError(f"{key}: 학습/검증 피험자와 중복")
-        if protocol == "rewear":
-            seen_in_train = any(previous[k]["subject"] == info["subject"] for k in split["train"])
-            if (not seen_in_train or not info["session"]
-                    or any(r["session"] in (None, info["session"]) for r in same)):
-                raise ValueError(f"{key}: 같은 학습 피험자와 독립된 재착용 세션 필요")
 
 
 def report(rows: pd.DataFrame, config: dict) -> tuple:
@@ -100,16 +96,13 @@ def evaluate(config: dict, checkpoint: str) -> pd.DataFrame:
     )
     rows = predict_windows(model, dataset, state, device, config["training"]["batch_size"])
 
-    result = rooted(config["output"]["result_dir"]) / state["run_id"]
-    folder = result / "evaluation" / run_id("test")
-    folder.mkdir(parents=True, exist_ok=False)
-    write_json(folder / "test_split.json", records)
-    write_json(folder / "test_counts.json", dataset.reports)
+    # 실행마다 하위 폴더를 만들지 않고 evaluation/에 바로 저장한다 (다시 평가하면 덮어씀)
+    folder = rooted(config["output"]["result_dir"]) / state["run_id"] / "evaluation"
+    folder.mkdir(parents=True, exist_ok=True)
+    # 이전 평가의 파일별 그래프가 남지 않도록 timelines/만 비운다
+    shutil.rmtree(folder / "timelines", ignore_errors=True)
     resolved = yaml.safe_dump(config, allow_unicode=True)
     (folder / "config.yaml").write_text(resolved, encoding="utf-8")
-    write_json(folder / "checkpoint.json", {
-        "path": str(rooted(checkpoint)), "epoch": state["epoch"],
-    })
     rows.to_csv(folder / "predictions.csv", index=False)
     metrics, classes, matrix = report(rows, config)
     pd.DataFrame([metrics]).to_csv(folder / "metrics.csv", index=False)
@@ -125,7 +118,6 @@ def evaluate(config: dict, checkpoint: str) -> pd.DataFrame:
     share_path = folder / "file_prediction_percentages.csv"
     shares.to_csv(share_path, index=False, encoding="utf-8-sig")
     print_file_shares(shares, config["labels"])
-    subjects = None
     for keys in (["subject"], ["subject", "trial"]):
         summaries = []
         grouping = keys[0] if len(keys) == 1 else keys
@@ -136,13 +128,12 @@ def evaluate(config: dict, checkpoint: str) -> pd.DataFrame:
         name = keys[-1]
         table.to_csv(folder / f"{name}_metrics.csv", index=False)
         if name == "subject":
-            subjects = table
             print("\n[피험자별 성능]")
             print(table[["subject", "windows", "accuracy", "macro_f1"]].to_string(
                 index=False, float_format="{:.3f}".format,
             ))
     if config["output"]["plots"]:
-        evaluation_charts(folder, classes, matrix, subjects, rows)
+        evaluation_charts(folder, classes, matrix, rows)
     print("\n파일별 예측 비율 저장:", share_path)
     return rows
 

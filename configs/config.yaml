@@ -1,25 +1,21 @@
 # 경로는 프로젝트 루트 기준. 실행 파일이 학습/평가 모드를 결정합니다.
 experiment:
-  name: gait_000_002
+  name: gait_classification
   seed: 42
   device: auto  # auto, cpu, cuda
+
 data:
   train_dir: data/train
   test_dir: data/test
-  train_subjects: [subject000, subject002]
-  test_subjects: all
-  # 실행 시 각 파일에 적용할 수집 세션. 날짜가 확인되면 함께 기록합니다.
-  sessions:
-    train/subject000: A
-    train/subject001: A
-    train/subject002: B
-    test/subject001: B
-  dates: {}
+  train_subjects: [subject000, subject001, subject002, subject003]
+  test_subjects: [subject000, subject001]
+  dates: {}  # 파일 또는 피험자 폴더별 측정 날짜 (예: train/subject000: 2026-12-07)
   validation:
     enabled: true
     ratio: 0.2
     split_by: trial  # 두 피험자의 녹화 파일을 학습/검증으로 분리
     manifest: null  # 이전 dataset_split.json으로 동일 분리 재사용
+
 preprocessing:
   sensors: [bno, i1, i2]  # all 또는 순서 있는 센서 목록
   features: gravity_based  # raw_xyz는 원본 행, xyz/magnitude/gravity_based/combined는 20 Hz 격자
@@ -27,23 +23,25 @@ preprocessing:
   sampling_rate: 20
   max_gap_ms: 100
   segment_gap_ms: 500  # 이 간격 이상은 별도 구간으로 분리
-  max_missing_ratio: 0.8  # 긴 간격 내부에 떨어지는 격자점 비율
+  max_missing_ratio: 0.8  # 윈도우 안 결측 격자점(max_gap_ms 이상 간격 속 격자점) 비율이 이 값을 넘으면 그 윈도우 제외
   use_mask: false
-  bias_correction: false  # 시작 정지 자세를 확보한 경우에 사용
-  calibration_seconds: 2.0
+  bias_correction: true  # 시작 정지 자세를 확보한 경우에 사용
+  calibration_seconds: 3.0
   gravity_method: raw_moving_average  # 원본 시각 기준. 기존 모델은 moving_average 사용
   gravity_seconds: 1.0
   normalization: zscore  # zscore 또는 none
-  duration: 3.0
-  stride: 0.5
+  duration: 5.0
+  stride: 0.1
   label_method: last  # last, majority, pure
   reuse_cache: true
+
 model:
   name: cnn_1d
   params:
     hidden_channels: [32, 64, 128]
     kernel_size: 5
-    dropout: 0.3
+    dropout: 0.2
+
 training:
   epochs: 100
   batch_size: 64
@@ -51,25 +49,29 @@ training:
   weight_decay: 0.0001
   optimizer: AdamW  # Adam 또는 AdamW
   loss: cross_entropy  # 또는 label_smoothing
-  class_weight: false
-  monitor: val_macro_f1  # val_accuracy, val_loss 또는 last
+  class_weight: true
+  monitor: val_loss  # val_accuracy, val_loss 또는 last
   scheduler: true  # 동일 monitor 기준 ReduceLROnPlateau
   scheduler_patience: 5
   scheduler_factor: 0.5
   early_stopping: true
   patience: 15
   resume_path: null
+
 evaluation:
   checkpoint_path: null  # 같은 입력 방식과 정규화로 학습한 최신 모델 선택
-  protocol: independent_files  # cross_subject 또는 rewear 가능
+  protocol: independent_files  # 또는 cross_subject
+
 inference:
   checkpoint_path: null
+
 output:
   checkpoint_dir: outputs/checkpoints
   log_dir: outputs/logs
   result_dir: outputs/results
   plots: true
   preview_file: null  # 예: raw/subject001/TRN0001.CSV (학습 분할의 파일)
+
 labels:
   1: CW turn walk
   2: CCW turn walk
