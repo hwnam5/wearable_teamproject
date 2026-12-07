@@ -1,0 +1,452 @@
+[
+  {
+    "file": "raw/subject000/TRN0001_20261207_124823.csv",
+    "subject": "subject000",
+    "accepted": {
+      "5": 274
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject000/TRN0002_20261207_124911.csv",
+    "subject": "subject000",
+    "accepted": {
+      "5": 272
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject000/TRN0003_20261207_124952.csv",
+    "subject": "subject000",
+    "accepted": {
+      "5": 266
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject000/TRN0004_20261207_125057.csv",
+    "subject": "subject000",
+    "accepted": {
+      "1": 58
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject000/TRN0007_20261207_125215.csv",
+    "subject": "subject000",
+    "accepted": {
+      "2": 61
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject000/TRN0008_20261207_125233.csv",
+    "subject": "subject000",
+    "accepted": {
+      "2": 63
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject000/TRN0009_20261207_125254.csv",
+    "subject": "subject000",
+    "accepted": {
+      "2": 56
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject000/TRN0010_20261207_125349.csv",
+    "subject": "subject000",
+    "accepted": {
+      "4": 45
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject000/TRN0011_20261207_125408.csv",
+    "subject": "subject000",
+    "accepted": {
+      "3": 56
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject000/TRN0013_20261207_125450.csv",
+    "subject": "subject000",
+    "accepted": {
+      "3": 48
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject000/TRN0015_20261207_125534.csv",
+    "subject": "subject000",
+    "accepted": {
+      "3": 49
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0001_20261207_123426.csv",
+    "subject": "subject001",
+    "accepted": {
+      "5": 346
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0002_20261207_123520.csv",
+    "subject": "subject001",
+    "accepted": {
+      "5": 369
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0003_20261207_123656.csv",
+    "subject": "subject001",
+    "accepted": {
+      "5": 362
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0005_20261207_124005.csv",
+    "subject": "subject001",
+    "accepted": {
+      "1": 61
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0006_20261207_124021.csv",
+    "subject": "subject001",
+    "accepted": {
+      "1": 52
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0007_20261207_124045.csv",
+    "subject": "subject001",
+    "accepted": {
+      "2": 65
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0008_20261207_124101.csv",
+    "subject": "subject001",
+    "accepted": {
+      "2": 64
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0009_20261207_124117.csv",
+    "subject": "subject001",
+    "accepted": {
+      "2": 67
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0010_20261207_124204.csv",
+    "subject": "subject001",
+    "accepted": {
+      "4": 57
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0011_20261207_124226.csv",
+    "subject": "subject001",
+    "accepted": {
+      "3": 60
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0014_20261207_124320.csv",
+    "subject": "subject001",
+    "accepted": {
+      "4": 60
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0015_20261207_124340.csv",
+    "subject": "subject001",
+    "accepted": {
+      "3": 25
+    },
+    "excluded": {
+      "short": 1
+    }
+  },
+  {
+    "file": "raw/subject001/TRN0016_20261207_130301.csv",
+    "subject": "subject001",
+    "accepted": {
+      "5": 361
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0018_20261207_130933.csv",
+    "subject": "subject001",
+    "accepted": {
+      "1": 63
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0019_20261207_130949.csv",
+    "subject": "subject001",
+    "accepted": {
+      "1": 60
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0021_20261207_131025.csv",
+    "subject": "subject001",
+    "accepted": {
+      "2": 77
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0022_20261207_131107.csv",
+    "subject": "subject001",
+    "accepted": {
+      "4": 52
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0023_20261207_131126.csv",
+    "subject": "subject001",
+    "accepted": {
+      "3": 55
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0024_20261207_131145.csv",
+    "subject": "subject001",
+    "accepted": {
+      "4": 55
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject001/TRN0025_20261207_131203.csv",
+    "subject": "subject001",
+    "accepted": {
+      "3": 61
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject002/TRN0003.CSV",
+    "subject": "subject002",
+    "accepted": {
+      "5": 274
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject002/TRN0004.CSV",
+    "subject": "subject002",
+    "accepted": {
+      "5": 318
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject002/TRN0006.CSV",
+    "subject": "subject002",
+    "accepted": {
+      "5": 317
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject002/TRN0008.CSV",
+    "subject": "subject002",
+    "accepted": {
+      "1": 91
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject002/TRN0009.CSV",
+    "subject": "subject002",
+    "accepted": {
+      "1": 85
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject002/TRN0011.CSV",
+    "subject": "subject002",
+    "accepted": {
+      "2": 77
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject002/TRN0012.CSV",
+    "subject": "subject002",
+    "accepted": {
+      "2": 84
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject002/TRN0014.CSV",
+    "subject": "subject002",
+    "accepted": {
+      "4": 44
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject002/TRN0015.CSV",
+    "subject": "subject002",
+    "accepted": {
+      "3": 55
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject002/TRN0016.CSV",
+    "subject": "subject002",
+    "accepted": {
+      "4": 31
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject002/TRN0017.CSV",
+    "subject": "subject002",
+    "accepted": {
+      "3": 46
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject002/TRN0018.CSV",
+    "subject": "subject002",
+    "accepted": {
+      "4": 40
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject002/TRN0019.CSV",
+    "subject": "subject002",
+    "accepted": {
+      "3": 53
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject003/TRN0022.CSV",
+    "subject": "subject003",
+    "accepted": {
+      "5": 259
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject003/TRN0026.CSV",
+    "subject": "subject003",
+    "accepted": {
+      "1": 75
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject003/TRN0027.CSV",
+    "subject": "subject003",
+    "accepted": {
+      "1": 96
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject003/TRN0028.CSV",
+    "subject": "subject003",
+    "accepted": {
+      "1": 76
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject003/TRN0029.CSV",
+    "subject": "subject003",
+    "accepted": {
+      "2": 70
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject003/TRN0030.CSV",
+    "subject": "subject003",
+    "accepted": {
+      "2": 67
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject003/TRN0031.CSV",
+    "subject": "subject003",
+    "accepted": {
+      "2": 69
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject003/TRN0032.CSV",
+    "subject": "subject003",
+    "accepted": {
+      "4": 50
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject003/TRN0034.CSV",
+    "subject": "subject003",
+    "accepted": {
+      "4": 38
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject003/TRN0036.CSV",
+    "subject": "subject003",
+    "accepted": {
+      "4": 49
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject003/TRN0037.CSV",
+    "subject": "subject003",
+    "accepted": {
+      "3": 46
+    },
+    "excluded": {}
+  },
+  {
+    "file": "raw/subject003/TRN0038.CSV",
+    "subject": "subject003",
+    "accepted": {
+      "3": 46
+    },
+    "excluded": {}
+  }
+]

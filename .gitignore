@@ -7,8 +7,12 @@ data/**/*.csv
 data/**/*.CSV
 data/**/*.zip
 data/*/processed/
-outputs/
+
+# 학습 결과는 기본으로 제외하고, 공유할 실행만 아래 ! 줄로 포함
+outputs/*/*
 *.pth
+!outputs/*/gravity_based__zscore__gait_classification__cnn_1d_20261208_061549/
+!outputs/checkpoints/gravity_based__zscore__gait_classification__cnn_1d_20261208_061549/*.pth
 
 # macOS 압축 해제 시 생기는 파일
 .DS_Store

@@ -1,0 +1,20 @@
+[
+  "bno_acc_magnitude",
+  "bno_acc_vertical",
+  "bno_acc_horizontal",
+  "bno_gyro_magnitude",
+  "bno_gyro_vertical",
+  "bno_gyro_horizontal",
+  "i1_acc_magnitude",
+  "i1_acc_vertical",
+  "i1_acc_horizontal",
+  "i1_gyro_magnitude",
+  "i1_gyro_vertical",
+  "i1_gyro_horizontal",
+  "i2_acc_magnitude",
+  "i2_acc_vertical",
+  "i2_acc_horizontal",
+  "i2_gyro_magnitude",
+  "i2_gyro_vertical",
+  "i2_gyro_horizontal"
+]

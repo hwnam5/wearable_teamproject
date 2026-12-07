@@ -1,0 +1,1129 @@
+{
+  "train": [
+    "subject000/TRN0001_20261207_124823",
+    "subject000/TRN0002_20261207_124911",
+    "subject000/TRN0003_20261207_124952",
+    "subject000/TRN0004_20261207_125057",
+    "subject000/TRN0007_20261207_125215",
+    "subject000/TRN0008_20261207_125233",
+    "subject000/TRN0009_20261207_125254",
+    "subject000/TRN0010_20261207_125349",
+    "subject000/TRN0011_20261207_125408",
+    "subject000/TRN0013_20261207_125450",
+    "subject000/TRN0015_20261207_125534",
+    "subject001/TRN0001_20261207_123426",
+    "subject001/TRN0002_20261207_123520",
+    "subject001/TRN0003_20261207_123656",
+    "subject001/TRN0005_20261207_124005",
+    "subject001/TRN0006_20261207_124021",
+    "subject001/TRN0007_20261207_124045",
+    "subject001/TRN0008_20261207_124101",
+    "subject001/TRN0009_20261207_124117",
+    "subject001/TRN0010_20261207_124204",
+    "subject001/TRN0011_20261207_124226",
+    "subject001/TRN0014_20261207_124320",
+    "subject001/TRN0015_20261207_124340",
+    "subject001/TRN0016_20261207_130301",
+    "subject001/TRN0018_20261207_130933",
+    "subject001/TRN0019_20261207_130949",
+    "subject001/TRN0021_20261207_131025",
+    "subject001/TRN0022_20261207_131107",
+    "subject001/TRN0023_20261207_131126",
+    "subject001/TRN0024_20261207_131145",
+    "subject001/TRN0025_20261207_131203",
+    "subject002/TRN0003",
+    "subject002/TRN0004",
+    "subject002/TRN0006",
+    "subject002/TRN0008",
+    "subject002/TRN0009",
+    "subject002/TRN0011",
+    "subject002/TRN0012",
+    "subject002/TRN0014",
+    "subject002/TRN0015",
+    "subject002/TRN0016",
+    "subject002/TRN0017",
+    "subject002/TRN0018",
+    "subject002/TRN0019",
+    "subject003/TRN0022",
+    "subject003/TRN0026",
+    "subject003/TRN0027",
+    "subject003/TRN0028",
+    "subject003/TRN0029",
+    "subject003/TRN0030",
+    "subject003/TRN0031",
+    "subject003/TRN0032",
+    "subject003/TRN0034",
+    "subject003/TRN0036",
+    "subject003/TRN0037",
+    "subject003/TRN0038"
+  ],
+  "validation": [
+    "subject000/TRN0005_20261207_125117",
+    "subject000/TRN0006_20261207_125134",
+    "subject000/TRN0012_20261207_125434",
+    "subject000/TRN0014_20261207_125515",
+    "subject001/TRN0004_20261207_123948",
+    "subject001/TRN0012_20261207_124245",
+    "subject001/TRN0013_20261207_124302",
+    "subject001/TRN0017_20261207_130840",
+    "subject001/TRN0020_20261207_131008",
+    "subject002/TRN0007",
+    "subject002/TRN0010",
+    "subject003/TRN0020",
+    "subject003/TRN0021",
+    "subject003/TRN0033"
+  ],
+  "records": {
+    "subject000/TRN0001_20261207_124823": {
+      "file": "raw/subject000/TRN0001_20261207_124823.csv",
+      "subject": "subject000",
+      "trial": "TRN0001_20261207_124823",
+      "session": "A",
+      "date": null,
+      "sha256": "01b825dd95b1dcd21e704fcf756e1943fd2d75e5ada6da571ce807d92687aaa3",
+      "signal_hash": "3ec8ff75c5dc583875d03e91327ccc328927575c167c31b60f5d9b06c4ce5d82",
+      "labels": [
+        5
+      ],
+      "raw_counts": {
+        "5": 601
+      }
+    },
+    "subject000/TRN0002_20261207_124911": {
+      "file": "raw/subject000/TRN0002_20261207_124911.csv",
+      "subject": "subject000",
+      "trial": "TRN0002_20261207_124911",
+      "session": "A",
+      "date": null,
+      "sha256": "971f0b0d4564a5ab3f4cd33c7d8a64ad4eccc21899e0c64633cde1bec6d7b840",
+      "signal_hash": "0d710faa1008bad9c65669922d3cc7677e8b34d53716d0b876e76f6865e22451",
+      "labels": [
+        5
+      ],
+      "raw_counts": {
+        "5": 592
+      }
+    },
+    "subject000/TRN0003_20261207_124952": {
+      "file": "raw/subject000/TRN0003_20261207_124952.csv",
+      "subject": "subject000",
+      "trial": "TRN0003_20261207_124952",
+      "session": "A",
+      "date": null,
+      "sha256": "e338294f4b20668fef36d41e9a9aa0f694fe16e91249f88ee55ddfade5a343cf",
+      "signal_hash": "e1787c7c83a211e3ecce37061ea6580bc04ddeacd2a032897c6730b2f0cf1d59",
+      "labels": [
+        5
+      ],
+      "raw_counts": {
+        "5": 584
+      }
+    },
+    "subject000/TRN0004_20261207_125057": {
+      "file": "raw/subject000/TRN0004_20261207_125057.csv",
+      "subject": "subject000",
+      "trial": "TRN0004_20261207_125057",
+      "session": "A",
+      "date": null,
+      "sha256": "d5de01a6f6bbbf91d03eb9fb730b3d22a6b1569aa81fd3f3d3234f8bb1a66c0a",
+      "signal_hash": "6b3ea749044157e1e9c6025421ea747901635acd3c148588493a0a9c595dfcb3",
+      "labels": [
+        1
+      ],
+      "raw_counts": {
+        "1": 239
+      }
+    },
+    "subject000/TRN0005_20261207_125117": {
+      "file": "raw/subject000/TRN0005_20261207_125117.csv",
+      "subject": "subject000",
+      "trial": "TRN0005_20261207_125117",
+      "session": "A",
+      "date": null,
+      "sha256": "1d88f4197d6f487df9ac192d40fd1cb96d325da36153ff4e957013a4c220889f",
+      "signal_hash": "dbee7e95fe998348ed5e62b2c9bef50bf0c6514b06c9c45110dc529c01bf1133",
+      "labels": [
+        1
+      ],
+      "raw_counts": {
+        "1": 243
+      }
+    },
+    "subject000/TRN0006_20261207_125134": {
+      "file": "raw/subject000/TRN0006_20261207_125134.csv",
+      "subject": "subject000",
+      "trial": "TRN0006_20261207_125134",
+      "session": "A",
+      "date": null,
+      "sha256": "d78a9c0db0eae1f7d80ba97611970d1e19e769e052036f1883a859d03f9e2661",
+      "signal_hash": "58983b3b8be05cbf4edc0dbe9a7e00b0aa0da86cacf4f378504493485d91e3ab",
+      "labels": [
+        1
+      ],
+      "raw_counts": {
+        "1": 261
+      }
+    },
+    "subject000/TRN0007_20261207_125215": {
+      "file": "raw/subject000/TRN0007_20261207_125215.csv",
+      "subject": "subject000",
+      "trial": "TRN0007_20261207_125215",
+      "session": "A",
+      "date": null,
+      "sha256": "015f15792bd0a0d748535fe399cc5b15c99c2c1e11b1aa224772e63825efcf26",
+      "signal_hash": "d6b892fee01b68a185349e3d1833eee2141dcbaa55d96eaf60acbe059384557b",
+      "labels": [
+        2
+      ],
+      "raw_counts": {
+        "2": 241
+      }
+    },
+    "subject000/TRN0008_20261207_125233": {
+      "file": "raw/subject000/TRN0008_20261207_125233.csv",
+      "subject": "subject000",
+      "trial": "TRN0008_20261207_125233",
+      "session": "A",
+      "date": null,
+      "sha256": "cd9b50f0b8b18925f6d936b80aaec88d8998fa9fdca8c11446c1cb8d84707211",
+      "signal_hash": "a9f19dc06b6f55d98ef0bc48e7d551f0bc9550d10e1b7c6e0b629612354a30ad",
+      "labels": [
+        2
+      ],
+      "raw_counts": {
+        "2": 246
+      }
+    },
+    "subject000/TRN0009_20261207_125254": {
+      "file": "raw/subject000/TRN0009_20261207_125254.csv",
+      "subject": "subject000",
+      "trial": "TRN0009_20261207_125254",
+      "session": "A",
+      "date": null,
+      "sha256": "ae5b1e7ae0cbe527cdc0d37d3399a60edfb2857e333e798226b7b1e06d2d7be3",
+      "signal_hash": "9739f75c4b038b724ad0819f21a480530e59c46fa1f27c351a81c8ba08dd2395",
+      "labels": [
+        2
+      ],
+      "raw_counts": {
+        "2": 234
+      }
+    },
+    "subject000/TRN0010_20261207_125349": {
+      "file": "raw/subject000/TRN0010_20261207_125349.csv",
+      "subject": "subject000",
+      "trial": "TRN0010_20261207_125349",
+      "session": "A",
+      "date": null,
+      "sha256": "4ffc01e85e8d5e5c61e18ddd881043d6c39eecdf22285e1efbb443c80b8ecbb5",
+      "signal_hash": "5aa23477ad5419c34be99a627a38edc9877273dc6e0b1fa7cfba925ffd1fd5c1",
+      "labels": [
+        4
+      ],
+      "raw_counts": {
+        "4": 212
+      }
+    },
+    "subject000/TRN0011_20261207_125408": {
+      "file": "raw/subject000/TRN0011_20261207_125408.csv",
+      "subject": "subject000",
+      "trial": "TRN0011_20261207_125408",
+      "session": "A",
+      "date": null,
+      "sha256": "9fa216fb39678dcdcf99f1aac3ba2f2dda01c7cd3d2e264fd76c453b598f4503",
+      "signal_hash": "49fa38cb93b4d7651f7dd75bbb3f2ccc56d1a41222bf3010af9d99d846fc7588",
+      "labels": [
+        3
+      ],
+      "raw_counts": {
+        "3": 234
+      }
+    },
+    "subject000/TRN0012_20261207_125434": {
+      "file": "raw/subject000/TRN0012_20261207_125434.csv",
+      "subject": "subject000",
+      "trial": "TRN0012_20261207_125434",
+      "session": "A",
+      "date": null,
+      "sha256": "532bdcf74026cda3e38aca2d3ea8d3f957ca81636e16f19d08c9ebfc301df7d1",
+      "signal_hash": "a53a45fd2cbc6d75fbf405c3c321efc50ca3419d2f82ea7a9854f210dd3e6ee2",
+      "labels": [
+        4
+      ],
+      "raw_counts": {
+        "4": 198
+      }
+    },
+    "subject000/TRN0013_20261207_125450": {
+      "file": "raw/subject000/TRN0013_20261207_125450.csv",
+      "subject": "subject000",
+      "trial": "TRN0013_20261207_125450",
+      "session": "A",
+      "date": null,
+      "sha256": "a754951cec8790091e906f37576477e0e35942ded289c88d9e4116e6c7e96dc7",
+      "signal_hash": "c347f8222c09e07ed82761d1a5cad2c95408a6da999d77d0b95b890732f50685",
+      "labels": [
+        3
+      ],
+      "raw_counts": {
+        "3": 216
+      }
+    },
+    "subject000/TRN0014_20261207_125515": {
+      "file": "raw/subject000/TRN0014_20261207_125515.csv",
+      "subject": "subject000",
+      "trial": "TRN0014_20261207_125515",
+      "session": "A",
+      "date": null,
+      "sha256": "ab68a2bf378de6cb75a11f11978d544ff034790120cbb67de0eaa08c3de92ed2",
+      "signal_hash": "4d1375cb3173dfbaf9f3786ef1e58946f16d755af3af7be4252164cd3a1fc630",
+      "labels": [
+        4
+      ],
+      "raw_counts": {
+        "4": 216
+      }
+    },
+    "subject000/TRN0015_20261207_125534": {
+      "file": "raw/subject000/TRN0015_20261207_125534.csv",
+      "subject": "subject000",
+      "trial": "TRN0015_20261207_125534",
+      "session": "A",
+      "date": null,
+      "sha256": "8d5429b6ac7a511256e8f443f72e01913bc613a44b84cbbe2a4edd9d42bcd157",
+      "signal_hash": "95587756d8c3ee29c8848d370a17e51fb60da376ecbf02b87645d6b225151621",
+      "labels": [
+        3
+      ],
+      "raw_counts": {
+        "3": 216
+      }
+    },
+    "subject001/TRN0001_20261207_123426": {
+      "file": "raw/subject001/TRN0001_20261207_123426.csv",
+      "subject": "subject001",
+      "trial": "TRN0001_20261207_123426",
+      "session": "A",
+      "date": null,
+      "sha256": "c14f78155708d75b7ecf430d0567cef722dd8ea9713db1812571ee9dc28fb806",
+      "signal_hash": "2d0f20cf8bcc8c1eda595fe2a9cbd02c29358d842c5fbb7cbe0bf8577d4705a7",
+      "labels": [
+        5
+      ],
+      "raw_counts": {
+        "5": 721
+      }
+    },
+    "subject001/TRN0002_20261207_123520": {
+      "file": "raw/subject001/TRN0002_20261207_123520.csv",
+      "subject": "subject001",
+      "trial": "TRN0002_20261207_123520",
+      "session": "A",
+      "date": null,
+      "sha256": "a396afefa9d8585ec79cc81ca6e92f61456fd7000d42dedaa5973c9070f46d51",
+      "signal_hash": "13d0d66213515c12d6a3696cae27c61f043e596340ff5b9e25d28c9982606935",
+      "labels": [
+        5
+      ],
+      "raw_counts": {
+        "5": 758
+      }
+    },
+    "subject001/TRN0003_20261207_123656": {
+      "file": "raw/subject001/TRN0003_20261207_123656.csv",
+      "subject": "subject001",
+      "trial": "TRN0003_20261207_123656",
+      "session": "A",
+      "date": null,
+      "sha256": "3836aecbe9d60572d7a5f48d215e8cbf8e7651b02bced25644f9e0a6023e254f",
+      "signal_hash": "bf38a27c5e222bfa59cfa9c9e347912bb152468df323c3f1d1fa104efe8c3113",
+      "labels": [
+        5
+      ],
+      "raw_counts": {
+        "5": 753
+      }
+    },
+    "subject001/TRN0004_20261207_123948": {
+      "file": "raw/subject001/TRN0004_20261207_123948.csv",
+      "subject": "subject001",
+      "trial": "TRN0004_20261207_123948",
+      "session": "A",
+      "date": null,
+      "sha256": "d82da208cad5d544b2f5af6561a23e0261149a6264aa2a62798d7caef90aa4f5",
+      "signal_hash": "5c305c0b0223fb40d9a368e0a62bdb9fe1e13cec520a807d377a3d81bbd6e73b",
+      "labels": [
+        1
+      ],
+      "raw_counts": {
+        "1": 237
+      }
+    },
+    "subject001/TRN0005_20261207_124005": {
+      "file": "raw/subject001/TRN0005_20261207_124005.csv",
+      "subject": "subject001",
+      "trial": "TRN0005_20261207_124005",
+      "session": "A",
+      "date": null,
+      "sha256": "37a656a2a8fdb3b92dcbc64cdf1824ed4ab79bd4ed08ff1d70aab51864b5131e",
+      "signal_hash": "be6cef694461f6724e469b53a7cc5c0f5835f61ca0175f3519735665c068737d",
+      "labels": [
+        1
+      ],
+      "raw_counts": {
+        "1": 239
+      }
+    },
+    "subject001/TRN0006_20261207_124021": {
+      "file": "raw/subject001/TRN0006_20261207_124021.csv",
+      "subject": "subject001",
+      "trial": "TRN0006_20261207_124021",
+      "session": "A",
+      "date": null,
+      "sha256": "8b63e4d12e8db7a7633bf25c0acda3abb42b593e47a55ec6f558e1496af14c56",
+      "signal_hash": "2a9b264c9ce27ca2add1779feed899976969ebdd9e6db05869213f199696284b",
+      "labels": [
+        1
+      ],
+      "raw_counts": {
+        "1": 224
+      }
+    },
+    "subject001/TRN0007_20261207_124045": {
+      "file": "raw/subject001/TRN0007_20261207_124045.csv",
+      "subject": "subject001",
+      "trial": "TRN0007_20261207_124045",
+      "session": "A",
+      "date": null,
+      "sha256": "47d9854b42d15e983a9c94a083f6399d59ba1bb66c4e63b82646fde47f77e4cc",
+      "signal_hash": "68de07f0dd154374e3c9dc54dc0d4241062513ae714c0ad588cc069f7d3c08b4",
+      "labels": [
+        2
+      ],
+      "raw_counts": {
+        "2": 244
+      }
+    },
+    "subject001/TRN0008_20261207_124101": {
+      "file": "raw/subject001/TRN0008_20261207_124101.csv",
+      "subject": "subject001",
+      "trial": "TRN0008_20261207_124101",
+      "session": "A",
+      "date": null,
+      "sha256": "7cc7e79830905995c645deace0b4ce5c56ef396f9d7fe319eb116901224fe891",
+      "signal_hash": "e7b254d6049de2c7c24e22944dc3bab673776d726662efd1372ba56ddaee0d16",
+      "labels": [
+        2
+      ],
+      "raw_counts": {
+        "2": 244
+      }
+    },
+    "subject001/TRN0009_20261207_124117": {
+      "file": "raw/subject001/TRN0009_20261207_124117.csv",
+      "subject": "subject001",
+      "trial": "TRN0009_20261207_124117",
+      "session": "A",
+      "date": null,
+      "sha256": "7485fb05087bed4af905d7fdd53e0b3bee5d6c8c794daddfffb8bf0e9fa47285",
+      "signal_hash": "c6242573a5327e9b94594a69bff595ead169b2264e2a669378cd8a39ece7f922",
+      "labels": [
+        2
+      ],
+      "raw_counts": {
+        "2": 253
+      }
+    },
+    "subject001/TRN0010_20261207_124204": {
+      "file": "raw/subject001/TRN0010_20261207_124204.csv",
+      "subject": "subject001",
+      "trial": "TRN0010_20261207_124204",
+      "session": "A",
+      "date": null,
+      "sha256": "b745a5544369b50c769c0e8e5517172a1c5081e28f68b229c1ef8d0a1f7a89a5",
+      "signal_hash": "69f35f5804a2bd6a5bc1bde57dbe124d08afbb1f831d9823bb245402cffb4055",
+      "labels": [
+        4
+      ],
+      "raw_counts": {
+        "4": 230
+      }
+    },
+    "subject001/TRN0011_20261207_124226": {
+      "file": "raw/subject001/TRN0011_20261207_124226.csv",
+      "subject": "subject001",
+      "trial": "TRN0011_20261207_124226",
+      "session": "A",
+      "date": null,
+      "sha256": "b77f7c053f9d56c7a7c96944eb2231723f51eaea953a34b52890bd618342d984",
+      "signal_hash": "62e9fe4f1830ffb8f0e567f483e7a57389eebaafbcd4a158236b553d2a899e74",
+      "labels": [
+        3
+      ],
+      "raw_counts": {
+        "3": 237
+      }
+    },
+    "subject001/TRN0012_20261207_124245": {
+      "file": "raw/subject001/TRN0012_20261207_124245.csv",
+      "subject": "subject001",
+      "trial": "TRN0012_20261207_124245",
+      "session": "A",
+      "date": null,
+      "sha256": "029e6bdef9a0c0c1a02006a589488c81576b21d08e8fc43cdcea2a4c571e493f",
+      "signal_hash": "65ce0d0d468408994c98737046a4e73fadf54cb1e2f8739f835ec467ad0d23d6",
+      "labels": [
+        4
+      ],
+      "raw_counts": {
+        "4": 214
+      }
+    },
+    "subject001/TRN0013_20261207_124302": {
+      "file": "raw/subject001/TRN0013_20261207_124302.csv",
+      "subject": "subject001",
+      "trial": "TRN0013_20261207_124302",
+      "session": "A",
+      "date": null,
+      "sha256": "2c78da9dd45b6afd2d7e64975113e47dc3baccafc844375fd0d09827cb1737c9",
+      "signal_hash": "3ecb476d0026e45ccad6929e20fed583f58e39b47de21bb1ad9127cf56b1941a",
+      "labels": [
+        3
+      ],
+      "raw_counts": {
+        "3": 224
+      }
+    },
+    "subject001/TRN0014_20261207_124320": {
+      "file": "raw/subject001/TRN0014_20261207_124320.csv",
+      "subject": "subject001",
+      "trial": "TRN0014_20261207_124320",
+      "session": "A",
+      "date": null,
+      "sha256": "21ab50576b68ebab910206ddab3a4e586ed51c165354e9667c5262212c581adf",
+      "signal_hash": "6374d675a7dcf9c4882a5ff6df756efbeaf81e528990d5699ebe44d20e7051b9",
+      "labels": [
+        4
+      ],
+      "raw_counts": {
+        "4": 238
+      }
+    },
+    "subject001/TRN0015_20261207_124340": {
+      "file": "raw/subject001/TRN0015_20261207_124340.csv",
+      "subject": "subject001",
+      "trial": "TRN0015_20261207_124340",
+      "session": "A",
+      "date": null,
+      "sha256": "7608228df50a4ca322fc17f94fcfc8e3eb4b95a25b95294a9e98ea636bd12f59",
+      "signal_hash": "10e383a5581591e33f1fb9b36bda22e95f27a520cce8d1075dea25a2d79823b5",
+      "labels": [
+        3
+      ],
+      "raw_counts": {
+        "3": 210
+      }
+    },
+    "subject001/TRN0016_20261207_130301": {
+      "file": "raw/subject001/TRN0016_20261207_130301.csv",
+      "subject": "subject001",
+      "trial": "TRN0016_20261207_130301",
+      "session": "A",
+      "date": null,
+      "sha256": "1a1c7158840cad723044720eb82f4d46ad7bc8db1ddc3d347e8e95aa5fb84b25",
+      "signal_hash": "9ee616ec9b587fbb959ec4dad167ad0d07661c5c3042c855bef6818cd6382fbd",
+      "labels": [
+        5
+      ],
+      "raw_counts": {
+        "5": 744
+      }
+    },
+    "subject001/TRN0017_20261207_130840": {
+      "file": "raw/subject001/TRN0017_20261207_130840.csv",
+      "subject": "subject001",
+      "trial": "TRN0017_20261207_130840",
+      "session": "A",
+      "date": null,
+      "sha256": "1597c7af414017b3aa7dfd64634136e40688c328740de290afb3058afa3fddab",
+      "signal_hash": "ae7b0e4a95eac5560c5ff57c39a5f3864f2ad12d6b565ec3c45604c90246603b",
+      "labels": [
+        5
+      ],
+      "raw_counts": {
+        "5": 703
+      }
+    },
+    "subject001/TRN0018_20261207_130933": {
+      "file": "raw/subject001/TRN0018_20261207_130933.csv",
+      "subject": "subject001",
+      "trial": "TRN0018_20261207_130933",
+      "session": "A",
+      "date": null,
+      "sha256": "247f45365893fc4146936b8b3b333110990897d2037edc11a442d9d17fcb5558",
+      "signal_hash": "4cb52ef7a3b7332beb7a1c76d1683155f4455df475991221520d380401e57ae5",
+      "labels": [
+        1
+      ],
+      "raw_counts": {
+        "1": 239
+      }
+    },
+    "subject001/TRN0019_20261207_130949": {
+      "file": "raw/subject001/TRN0019_20261207_130949.csv",
+      "subject": "subject001",
+      "trial": "TRN0019_20261207_130949",
+      "session": "A",
+      "date": null,
+      "sha256": "a6bcbbe656cf822415ed03eb292f80622f1d87a3eb923fb401b7a50095176e51",
+      "signal_hash": "66340a362f09501eb177acbaedf714a2dbf94c659d0a646a495b86d6f9389086",
+      "labels": [
+        1
+      ],
+      "raw_counts": {
+        "1": 233
+      }
+    },
+    "subject001/TRN0020_20261207_131008": {
+      "file": "raw/subject001/TRN0020_20261207_131008.csv",
+      "subject": "subject001",
+      "trial": "TRN0020_20261207_131008",
+      "session": "A",
+      "date": null,
+      "sha256": "38251dc03527aa697aee1158ff3675362e64a839f1014723f6ab6456948f5256",
+      "signal_hash": "19e59bbb4d0a4290ec24926025e9cc636cf4e3928759c564fdd6668215e4b279",
+      "labels": [
+        2
+      ],
+      "raw_counts": {
+        "2": 251
+      }
+    },
+    "subject001/TRN0021_20261207_131025": {
+      "file": "raw/subject001/TRN0021_20261207_131025.csv",
+      "subject": "subject001",
+      "trial": "TRN0021_20261207_131025",
+      "session": "A",
+      "date": null,
+      "sha256": "2e65b7082bfa44d3fee1abb0248a5057e46bc117e1c1388d35f19a03baee76f8",
+      "signal_hash": "801bd0b9ed2d046c006b3328237785a9a47c3fba62585c5644c245a0fc870389",
+      "labels": [
+        2
+      ],
+      "raw_counts": {
+        "2": 267
+      }
+    },
+    "subject001/TRN0022_20261207_131107": {
+      "file": "raw/subject001/TRN0022_20261207_131107.csv",
+      "subject": "subject001",
+      "trial": "TRN0022_20261207_131107",
+      "session": "A",
+      "date": null,
+      "sha256": "0b369eda321f313fd7ead421434a7d0bf6ccc14efeb3a7619c2d1eb02bc5d8a5",
+      "signal_hash": "1bcbc1c6b201857a74fbaf0dae6ecfac220f0d455065796fcaf35c4774c9034f",
+      "labels": [
+        4
+      ],
+      "raw_counts": {
+        "4": 223
+      }
+    },
+    "subject001/TRN0023_20261207_131126": {
+      "file": "raw/subject001/TRN0023_20261207_131126.csv",
+      "subject": "subject001",
+      "trial": "TRN0023_20261207_131126",
+      "session": "A",
+      "date": null,
+      "sha256": "a9a9cca35ee809a5ce638cabe8801446c372ca76f4b9a07623f4346a1c09dd84",
+      "signal_hash": "15fec53a54168e783bbfadea7a7ea9f91d20bfd9b9634834da75cb0f2e363dcb",
+      "labels": [
+        3
+      ],
+      "raw_counts": {
+        "3": 228
+      }
+    },
+    "subject001/TRN0024_20261207_131145": {
+      "file": "raw/subject001/TRN0024_20261207_131145.csv",
+      "subject": "subject001",
+      "trial": "TRN0024_20261207_131145",
+      "session": "A",
+      "date": null,
+      "sha256": "970b2cddbe044d62ce96b6446fe6782555794ce07ed467c2c30d8ba3f26dd16a",
+      "signal_hash": "c4f6a3184746cb86b3e2462bfdcd690a897583613f4970a6bd3e91e7a2091662",
+      "labels": [
+        4
+      ],
+      "raw_counts": {
+        "4": 230
+      }
+    },
+    "subject001/TRN0025_20261207_131203": {
+      "file": "raw/subject001/TRN0025_20261207_131203.csv",
+      "subject": "subject001",
+      "trial": "TRN0025_20261207_131203",
+      "session": "A",
+      "date": null,
+      "sha256": "856f253fb2d00cde80c59ee692fbe9f05c9c0ba24e342c86cc2e5e6419c4327b",
+      "signal_hash": "de490fd69143e5612eb60117d1fcca3b4a3dcd0f6e8e3fecc9976be961ece0d8",
+      "labels": [
+        3
+      ],
+      "raw_counts": {
+        "3": 240
+      }
+    },
+    "subject002/TRN0003": {
+      "file": "raw/subject002/TRN0003.CSV",
+      "subject": "subject002",
+      "trial": "TRN0003",
+      "session": "B",
+      "date": null,
+      "sha256": "08e186965235ebc738000fc28a47c24041b1fc19c1202159297a3490aca85b24",
+      "signal_hash": "79dd6e191c0890b24a408c5e46d8584e2ad2cb5bceacc4a5da2c683a26d699bb",
+      "labels": [
+        5
+      ],
+      "raw_counts": {
+        "5": 780
+      }
+    },
+    "subject002/TRN0004": {
+      "file": "raw/subject002/TRN0004.CSV",
+      "subject": "subject002",
+      "trial": "TRN0004",
+      "session": "B",
+      "date": null,
+      "sha256": "05dcc4742259ff5b7e3b761815092df6970f86eadd7c605eb05d6733bebc8592",
+      "signal_hash": "1e3e930aa5e1a93b2ff8d407799d3172c592118715be0533519616716ed60a8f",
+      "labels": [
+        5
+      ],
+      "raw_counts": {
+        "5": 883
+      }
+    },
+    "subject002/TRN0006": {
+      "file": "raw/subject002/TRN0006.CSV",
+      "subject": "subject002",
+      "trial": "TRN0006",
+      "session": "B",
+      "date": null,
+      "sha256": "b1cfcd6f548b17d750b7d17e652e5a6e6fb39c283aac4a4702ed782157ff9e56",
+      "signal_hash": "348bb3c3fb66856807ab3f91742f04568bf8ef43e5a989c30f72e9995551ad71",
+      "labels": [
+        5
+      ],
+      "raw_counts": {
+        "5": 879
+      }
+    },
+    "subject002/TRN0007": {
+      "file": "raw/subject002/TRN0007.CSV",
+      "subject": "subject002",
+      "trial": "TRN0007",
+      "session": "B",
+      "date": null,
+      "sha256": "3097d85a26f4e51ac629e48bc3e35c74ed58702244c661dcd84cf8f599e1bb61",
+      "signal_hash": "989589730138b2ac34e311b44a96c6a010626651fcb96f6080f1fd2a0985e34b",
+      "labels": [
+        1
+      ],
+      "raw_counts": {
+        "1": 337
+      }
+    },
+    "subject002/TRN0008": {
+      "file": "raw/subject002/TRN0008.CSV",
+      "subject": "subject002",
+      "trial": "TRN0008",
+      "session": "B",
+      "date": null,
+      "sha256": "7ef2778aecfbd20d15d3e626a30daac8910a2e47d735db75b4ab6ea773d5d32e",
+      "signal_hash": "9604ffc7e0ce0e8562b47450eab187069bb6e2375846efdfe27da79e472757f8",
+      "labels": [
+        1
+      ],
+      "raw_counts": {
+        "1": 381
+      }
+    },
+    "subject002/TRN0009": {
+      "file": "raw/subject002/TRN0009.CSV",
+      "subject": "subject002",
+      "trial": "TRN0009",
+      "session": "B",
+      "date": null,
+      "sha256": "f6f8e641d6b52c428e79b05cacfe34e427584e057236ad9b2b45cdb17ac22173",
+      "signal_hash": "a04d4ae1a1ff0d4eab830cdae51712f1b84b3ab5fd8cb3c0fc86f14c39426529",
+      "labels": [
+        1
+      ],
+      "raw_counts": {
+        "1": 369
+      }
+    },
+    "subject002/TRN0010": {
+      "file": "raw/subject002/TRN0010.CSV",
+      "subject": "subject002",
+      "trial": "TRN0010",
+      "session": "B",
+      "date": null,
+      "sha256": "874a529018187715910425ee417521eb6ceebe25dce80a72edf560fb6efe7dbb",
+      "signal_hash": "f85830e4c648f5b64558277fe1e01ab1d38ccc9ebcd8799cc1de07ee27c4acfb",
+      "labels": [
+        2
+      ],
+      "raw_counts": {
+        "2": 360
+      }
+    },
+    "subject002/TRN0011": {
+      "file": "raw/subject002/TRN0011.CSV",
+      "subject": "subject002",
+      "trial": "TRN0011",
+      "session": "B",
+      "date": null,
+      "sha256": "08d2820634777aebd8a5f76287f35c6bc65e421d30e1a619986592093eb442c9",
+      "signal_hash": "5bbd5f6f7f626f7ead6bc952278c0e21964af542ad524452cfd49bc4fe0c6ed3",
+      "labels": [
+        2
+      ],
+      "raw_counts": {
+        "2": 352
+      }
+    },
+    "subject002/TRN0012": {
+      "file": "raw/subject002/TRN0012.CSV",
+      "subject": "subject002",
+      "trial": "TRN0012",
+      "session": "B",
+      "date": null,
+      "sha256": "8048876abcd0e3d3c087faea359048cd27157c8ea5d42bf1ec8a49c61ce0a165",
+      "signal_hash": "8709a91620060ec3e36c0f3bce7166fb45f2db9e6814ff4a17c1a2acfb9377b4",
+      "labels": [
+        2
+      ],
+      "raw_counts": {
+        "2": 367
+      }
+    },
+    "subject002/TRN0014": {
+      "file": "raw/subject002/TRN0014.CSV",
+      "subject": "subject002",
+      "trial": "TRN0014",
+      "session": "B",
+      "date": null,
+      "sha256": "1539f956401de5344e4a1f4e7c2626d974997ce7e821cc1f4a970d72a2153055",
+      "signal_hash": "4b1f22423da67b0fc63db7869774b5a56ceb4e3b56e3ebc28dcf46161e6b64ce",
+      "labels": [
+        4
+      ],
+      "raw_counts": {
+        "4": 274
+      }
+    },
+    "subject002/TRN0015": {
+      "file": "raw/subject002/TRN0015.CSV",
+      "subject": "subject002",
+      "trial": "TRN0015",
+      "session": "B",
+      "date": null,
+      "sha256": "321161eabdc3fff03e4dcfc87b15feb4af289f5553d3c63b3a1f71d98142cbb2",
+      "signal_hash": "bbb23ad578efb3f7f7580760ea840402baa3902c3cf1def032b503b040334f6e",
+      "labels": [
+        3
+      ],
+      "raw_counts": {
+        "3": 300
+      }
+    },
+    "subject002/TRN0016": {
+      "file": "raw/subject002/TRN0016.CSV",
+      "subject": "subject002",
+      "trial": "TRN0016",
+      "session": "B",
+      "date": null,
+      "sha256": "39228d4d83ddaa223eab1faa7ac71f0efec2d384dd2589efef36dc40e80c0635",
+      "signal_hash": "c8f12d52d2b008560a6f70b3b8e2024dd4fc47e1a300558ac591c1d79ec6a23c",
+      "labels": [
+        4
+      ],
+      "raw_counts": {
+        "4": 248
+      }
+    },
+    "subject002/TRN0017": {
+      "file": "raw/subject002/TRN0017.CSV",
+      "subject": "subject002",
+      "trial": "TRN0017",
+      "session": "B",
+      "date": null,
+      "sha256": "10047cade8f34e961d71bc32a7f472f86489d440979d70a9adda0d63f1078299",
+      "signal_hash": "ad0d297efd7dd5eedd8f39c8ac543e9ce5768bfd9a1da9b1ea8fbd87ab9ca791",
+      "labels": [
+        3
+      ],
+      "raw_counts": {
+        "3": 278
+      }
+    },
+    "subject002/TRN0018": {
+      "file": "raw/subject002/TRN0018.CSV",
+      "subject": "subject002",
+      "trial": "TRN0018",
+      "session": "B",
+      "date": null,
+      "sha256": "e8bda2af2f4f0f5c74f5e9653e43a5967c3469c660edb68297414e9fbeff3d12",
+      "signal_hash": "4e0ad950c7a3d2969bb2a105fbebe7a88341ebc06c3a4b0b6ea02a6fd7140139",
+      "labels": [
+        4
+      ],
+      "raw_counts": {
+        "4": 269
+      }
+    },
+    "subject002/TRN0019": {
+      "file": "raw/subject002/TRN0019.CSV",
+      "subject": "subject002",
+      "trial": "TRN0019",
+      "session": "B",
+      "date": null,
+      "sha256": "6fb43202105d1ba0d57bcfc51e6cdbdf2a8afd3d80412e5a8a3b4b3abe0b34bf",
+      "signal_hash": "3ac91fbc646fe9bcd54f7fc8a91847f1d89a34e3970684638dc8fa38a538a687",
+      "labels": [
+        3
+      ],
+      "raw_counts": {
+        "3": 297
+      }
+    },
+    "subject003/TRN0020": {
+      "file": "raw/subject003/TRN0020.CSV",
+      "subject": "subject003",
+      "trial": "TRN0020",
+      "session": null,
+      "date": null,
+      "sha256": "f9504f019f146cf4334a69c0123dcd73cddb990938f73268b1e744fc1fc2637a",
+      "signal_hash": "87f800b04d24eac2dc5c1f59e6bf6f02f0c3f4459423eda16c0d7999ae1dd8e7",
+      "labels": [
+        5
+      ],
+      "raw_counts": {
+        "5": 860
+      }
+    },
+    "subject003/TRN0021": {
+      "file": "raw/subject003/TRN0021.CSV",
+      "subject": "subject003",
+      "trial": "TRN0021",
+      "session": null,
+      "date": null,
+      "sha256": "4a45e65750451c55c92124e2dc6902b0167a3f013aa1a0a15f41423707b98a43",
+      "signal_hash": "b7f97f085c2f33b94d6fb991e5ecc9a78a0471c91cc034bea3b8cdfd733b3c73",
+      "labels": [
+        5
+      ],
+      "raw_counts": {
+        "5": 799
+      }
+    },
+    "subject003/TRN0022": {
+      "file": "raw/subject003/TRN0022.CSV",
+      "subject": "subject003",
+      "trial": "TRN0022",
+      "session": null,
+      "date": null,
+      "sha256": "1086d7fb8aba32da2e37e8d6425468cb6e66300bdf6896544f95f071201338f0",
+      "signal_hash": "61e5782c5e3eadd204f6c64a5562a05e3454cacedf7e703377d1777ce405227b",
+      "labels": [
+        5
+      ],
+      "raw_counts": {
+        "5": 751
+      }
+    },
+    "subject003/TRN0026": {
+      "file": "raw/subject003/TRN0026.CSV",
+      "subject": "subject003",
+      "trial": "TRN0026",
+      "session": null,
+      "date": null,
+      "sha256": "977abea1dd4136546a21f15138004fe6484b5ef1eb70632b308bcb8d1fbb797e",
+      "signal_hash": "80b326dc79fc2326dc2ae6b62336211a30b6225541a1241aab93bde8898c8cff",
+      "labels": [
+        1
+      ],
+      "raw_counts": {
+        "1": 345
+      }
+    },
+    "subject003/TRN0027": {
+      "file": "raw/subject003/TRN0027.CSV",
+      "subject": "subject003",
+      "trial": "TRN0027",
+      "session": null,
+      "date": null,
+      "sha256": "3ba5f378ba8c3c182d0685c4d4250d0da0288e87c29581096072a1adabd61c43",
+      "signal_hash": "0d1ef8e2b1a46a6f24616efb2546c4bd34ee50f7214167eb2f0fd8e420221705",
+      "labels": [
+        1
+      ],
+      "raw_counts": {
+        "1": 390
+      }
+    },
+    "subject003/TRN0028": {
+      "file": "raw/subject003/TRN0028.CSV",
+      "subject": "subject003",
+      "trial": "TRN0028",
+      "session": null,
+      "date": null,
+      "sha256": "6a65594fb20948cfbba27b9d8324e898fd1d1557cbccb76739db4b8c4295e686",
+      "signal_hash": "442e0fbeed75bba26c24c959a919f1a81b737710a9d236e5be0f03f52e1ee27b",
+      "labels": [
+        1
+      ],
+      "raw_counts": {
+        "1": 349
+      }
+    },
+    "subject003/TRN0029": {
+      "file": "raw/subject003/TRN0029.CSV",
+      "subject": "subject003",
+      "trial": "TRN0029",
+      "session": null,
+      "date": null,
+      "sha256": "a2c20498bdcdc9abd8fc03bb0044dba2ab5af5e7eb90d68887327ddfda813b35",
+      "signal_hash": "f34bb1176b17e87edd55cfc71d4012fce76f11d41f965630018f5a5d20d5533a",
+      "labels": [
+        2
+      ],
+      "raw_counts": {
+        "2": 333
+      }
+    },
+    "subject003/TRN0030": {
+      "file": "raw/subject003/TRN0030.CSV",
+      "subject": "subject003",
+      "trial": "TRN0030",
+      "session": null,
+      "date": null,
+      "sha256": "5616ff7c87103845c36ba075829fafde376a1f2a9ad89d3cb7acdeb5db15efab",
+      "signal_hash": "25e2d172a7b61560e8c0ab5b47eea6a466613b3e654f157b335e5f86f9950e42",
+      "labels": [
+        2
+      ],
+      "raw_counts": {
+        "2": 329
+      }
+    },
+    "subject003/TRN0031": {
+      "file": "raw/subject003/TRN0031.CSV",
+      "subject": "subject003",
+      "trial": "TRN0031",
+      "session": null,
+      "date": null,
+      "sha256": "7b58d0280b04e2bde251c32937a752ff7545d51c17654c3270a02b95df8b1720",
+      "signal_hash": "e1a6784afcbac4cb292b7f0a43331e710c4d38de16db37a7c7bb878679e875ac",
+      "labels": [
+        2
+      ],
+      "raw_counts": {
+        "2": 332
+      }
+    },
+    "subject003/TRN0032": {
+      "file": "raw/subject003/TRN0032.CSV",
+      "subject": "subject003",
+      "trial": "TRN0032",
+      "session": null,
+      "date": null,
+      "sha256": "37762b460ce25db0b2c3a104f9aa117d8cb46d8f4798b2cb30c52d6b9bcfaeda",
+      "signal_hash": "e312fbc0aa21e2eec26c13ec56bc7c1695924983e8686d917cbb425e1f8105b2",
+      "labels": [
+        4
+      ],
+      "raw_counts": {
+        "4": 285
+      }
+    },
+    "subject003/TRN0033": {
+      "file": "raw/subject003/TRN0033.CSV",
+      "subject": "subject003",
+      "trial": "TRN0033",
+      "session": null,
+      "date": null,
+      "sha256": "5a0be3015f550b625266bd075445b90713adb71890d7d96d994f8546f7ee5468",
+      "signal_hash": "dfb083933a5f4eaf556fff9ee6a55d10c20746672e9a3a4711db60325d2cb3dd",
+      "labels": [
+        3
+      ],
+      "raw_counts": {
+        "3": 269
+      }
+    },
+    "subject003/TRN0034": {
+      "file": "raw/subject003/TRN0034.CSV",
+      "subject": "subject003",
+      "trial": "TRN0034",
+      "session": null,
+      "date": null,
+      "sha256": "8ac31443c4e3f3509ea9903143a7bdbe4557ae28a87d74c0739120c2bec23ba0",
+      "signal_hash": "010b075ff845b34163f59a2ba813b943cebe0a220f77dd99ead80d4ddfd82f12",
+      "labels": [
+        4
+      ],
+      "raw_counts": {
+        "4": 262
+      }
+    },
+    "subject003/TRN0036": {
+      "file": "raw/subject003/TRN0036.CSV",
+      "subject": "subject003",
+      "trial": "TRN0036",
+      "session": null,
+      "date": null,
+      "sha256": "7b779263a4735c6a4789745212b17dac475339d8d5a7742df30bc553ec35a74d",
+      "signal_hash": "982a0ea42a8f1648809896585bcfb053409490992950365b4e2bd518d88a8357",
+      "labels": [
+        4
+      ],
+      "raw_counts": {
+        "4": 285
+      }
+    },
+    "subject003/TRN0037": {
+      "file": "raw/subject003/TRN0037.CSV",
+      "subject": "subject003",
+      "trial": "TRN0037",
+      "session": null,
+      "date": null,
+      "sha256": "1e208f23fd88c74e38619098702a13729ff1812652a4a80fd23d80327e9d36fa",
+      "signal_hash": "f60216cae62aa4165baeac79e1d7fb13517c20c79adbcf4784a38e85eab2d91f",
+      "labels": [
+        3
+      ],
+      "raw_counts": {
+        "3": 277
+      }
+    },
+    "subject003/TRN0038": {
+      "file": "raw/subject003/TRN0038.CSV",
+      "subject": "subject003",
+      "trial": "TRN0038",
+      "session": null,
+      "date": null,
+      "sha256": "fe996072b7c6de1d891e266ac3a7c149a28a407e87995deb9087556e215b61d3",
+      "signal_hash": "687cfee2f87ba1881e7240501786c0342a30ef94b9ac41daea1be4189a47bb58",
+      "labels": [
+        3
+      ],
+      "raw_counts": {
+        "3": 275
+      }
+    }
+  },
+  "split_by": "trial"
+}
