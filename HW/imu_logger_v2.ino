@@ -35,7 +35,7 @@ const uint8_t  LED_B = 9, LED_G = 10, LED_R = 11;
 const uint8_t  TCA_ADDR = 0x70;
 const uint8_t  CH_ISM1 = 0, CH_ISM2 = 1, CH_BNO = 4;
 const uint16_t LOG_HZ = 50, TICK_MS = 1000 / LOG_HZ;
-const uint16_t STILL_MS = 2000;                       // 녹화 시작 후 이 시간 동안 초록 LED (가만히 서 있는 구간, 기록은 됨)
+const uint16_t STILL_MS = 3000;                       // 녹화 시작 후 이 시간 동안 초록 LED (가만히 서 있는 구간, 기록은 됨)
 const uint16_t STALE_MS = 1000;                       // 센서 데이터가 이 시간 동안 없으면 "연결 끊김" 오류
 const uint16_t FLUSH_MS = 1000;
 const float    G_MS2 = 9.80665f;
