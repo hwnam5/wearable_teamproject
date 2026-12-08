@@ -1,6 +1,6 @@
-"""imu_label_gui_v2 (v1 대비: 포트를 안 주면 아두이노 포트를 자동으로 찾아 바로 연결) : imu_logger_v1.ino 용 라벨링 UI.
-  python imu_label_gui_v2.py                 (포트 자동 검색 후 연결, 못 찾으면 목록에서 선택)
-  python imu_label_gui_v2.py --port COM3     (바로 연결)
+"""imu_label_gui_v3 (v2 대비: imu_logger_v2 에 맞춰 상태 표시 변경 - 녹화 처음 2초 STILL 표시, loop 시간 표시) : imu_logger_v2.ino 용 라벨링 UI.
+  python imu_label_gui_v3.py                 (포트 자동 검색 후 연결, 못 찾으면 목록에서 선택)
+  python imu_label_gui_v3.py --port COM3     (바로 연결)
 필요: pip install pyserial   (tkinter 는 파이썬에 기본 포함)
 
 역할: 버튼으로 '지금 저장 중인 데이터의 라벨'을 아두이노에 알려준다. 데이터 자체는 아두이노가 SD 카드에 저장한다(라벨 열 포함).
@@ -15,14 +15,14 @@ from tkinter import ttk
 BAUD = 115200
 ACTIONS = [(0, "IDLE"), (1, "CW turn walk"), (2, "CCW turn walk"), (3, "Stairs up"), (4, "Stairs down"), (5, "Sit-to-stand")]
 NAMES = dict(ACTIONS)
-MODES = {0: ("INIT (sensors starting)", "#f0c040"), 1: ("READY", "#dddddd"), 2: ("CALIBRATING - keep still", "#5cb85c"), 3: ("RECORDING", "#e05050")}
+MODES = {0: ("INIT (sensors starting)", "#f0c040"), 1: ("READY", "#dddddd"), 2: ("RECORDING - STILL 2 s (가만히)", "#5cb85c"), 3: ("RECORDING", "#e05050")}
 COLORS = {0: "#dddddd", 1: "#cfe3ff", 2: "#d9f0d0", 3: "#ffe3b8", 4: "#ffd0e0", 5: "#e6d6ff"}
 
 
 class App:
     def __init__(self, root, port):
         self.root = root; self.ser = None; self.q = queue.Queue(); self.label = 0
-        self.stat = dict(mode=None, dev_label=None, sw=0, hz=(0, 0, 0), sd=1, rows=0, file="-", err=0, last=0.0)
+        self.stat = dict(mode=None, dev_label=None, sw=0, hz=(0, 0, 0), sd=1, rows=0, file="-", err=0, loop=0, last=0.0)
         root.title("IMU label logger"); root.geometry("760x560")
         top = ttk.Frame(root); top.pack(fill="x", padx=8, pady=6)
         self.port_var = tk.StringVar(value=port or "")
@@ -143,7 +143,7 @@ class App:
                     p = line.split(",")
                     try:
                         self.stat.update(mode=int(p[1]), dev_label=int(p[2]), sw=int(p[3]), hz=(int(p[4]), int(p[5]), int(p[6])), sd=int(p[7]),
-                                         rows=int(p[8]), file=p[9], err=int(p[10]), last=time.time())
+                                         rows=int(p[8]), file=p[9], err=int(p[10]), loop=int(p[11]) if len(p) > 11 else 0, last=time.time())
                     except (ValueError, IndexError): pass
                     if self.stat["dev_label"] != self.label: self.send(str(self.label).encode())   # 아두이노 라벨이 UI 와 다르면 다시 보냄
                 else:
@@ -157,7 +157,7 @@ class App:
             elif not s["sd"]: txt, col = "SD CARD FAULT (blue LED)", "#8ab4f8"
             self.lbl_mode.config(text=txt, bg=col)
             self.lbl_info.config(text=f"device label {s['dev_label']}   file {s['file']}   rows {s['rows']}   switch {'DOWN' if s['sw'] else 'UP'}\n"
-                                      f"sensor rate (Hz)  BNO {s['hz'][0]}   ISM1 {s['hz'][1]}   ISM2 {s['hz'][2]}")
+                                      f"sensor rate (Hz)  BNO {s['hz'][0]}   ISM1 {s['hz'][1]}   ISM2 {s['hz'][2]}   loop max {s['loop']} ms")
         else:
             self.lbl_mode.config(text="no status from Arduino" if self.ser else "-", bg="#dddddd")
         self.root.after(100, self.tick)

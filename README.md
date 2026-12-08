@@ -957,3 +957,13 @@ model:
 ```
 
 > 💡 같은 seed라도 GPU · 라이브러리 버전에 따라 점수가 조금 다를 수 있음
+
+---
+
+## Reference
+
+Jun-geun Park, Ami Patel, Dorothy Curtis, Seth Teller, Jonathan Ledlie (2012)\
+*Online Pose Classification and Walking Speed Estimation using Handheld Devices*\
+UbiComp 2012, 113–122쪽 · [DOI](https://doi.org/10.1145/2370216.2370235)
+
+식 (4)~(8)은 3축 가속도의 평균 벡터로 수직 방향을 추정하고 가속도를 수직·수평 성분으로 분해하는 과정을 설명함 · [논문 PDF 3쪽](https://people.csail.mit.edu/teller/misc/ubicomp2012.pdf#page=3)
